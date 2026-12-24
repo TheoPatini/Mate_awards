@@ -1,0 +1,20 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Generated and operating system files
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Planning notes are not required by the published app
+/Briefing visual para Antigravity.md
+/Prompt para Antigravity.md
+/Turma do Mate Awards contexto do jogo.md
+/Perguntas mate awards.md
+/COMO-USAR.md
+
+# High-resolution originals stay local; the app publishes optimized copies
+/Fotos/Retratos/
