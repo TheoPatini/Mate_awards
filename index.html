@@ -1,0 +1,4024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Turma do Mate Awards 2026</title>
+  <meta name="theme-color" content="#426B38" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ============================================================================
+   TURMA DO MATE AWARDS — ESTILO WESTERN NEON + SPOTIFY WRAPPED + VINTAGE
+   Paleta: verde-erva #426B38, creme #F5E6C8, marrom-couro #713F2A,
+           vermelho #E84A35, amarelo #FFC43D, verde-lima #D9F94E, rosa #FF3B8D
+   ============================================================================ */
+
+:root {
+  --erva: #426b38;
+  --erva-escuro: #243c1e;
+  --creme: #f5e6c8;
+  --couro: #713f2a;
+  --couro-escuro: #3e2014;
+  --vermelho: #e84a35;
+  --amarelo: #ffc43d;
+  --lima: #d9f94e;
+  --rosa: #ff3b8d;
+  --tinta-escura: #1e120b;
+
+  /* Tema dinâmico da tela atual */
+  --bg: var(--erva);
+  --ink: var(--creme);
+  --accent: var(--lima);
+  --accent-ink: var(--tinta-escura);
+  --surface: rgba(30, 18, 11, 0.24);
+  --surface-strong: rgba(30, 18, 11, 0.42);
+  --border-color: rgba(245, 230, 200, 0.45);
+  --poster-shadow: rgba(20, 10, 6, 0.45);
+
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-num: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Space Grotesk", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Temas chapados e saturados por rodada */
+.app[data-tema="abertura"] {
+  --bg: #426b38;
+  --ink: #f5e6c8;
+  --accent: #d9f94e;
+  --accent-ink: #1e120b;
+  --surface: rgba(24, 14, 8, 0.28);
+  --border-color: rgba(245, 230, 200, 0.52);
+}
+
+.app[data-tema="lobby"] {
+  --bg: #713f2a;
+  --ink: #f5e6c8;
+  --accent: #ffc43d;
+  --accent-ink: #1e120b;
+  --surface: rgba(28, 14, 8, 0.32);
+  --border-color: rgba(245, 230, 200, 0.45);
+}
+
+.app[data-tema="verde"] {
+  --bg: #426b38;
+  --ink: #f5e6c8;
+  --accent: #d9f94e;
+  --accent-ink: #1e120b;
+  --surface: rgba(18, 30, 14, 0.32);
+  --border-color: rgba(245, 230, 200, 0.5);
+}
+
+.app[data-tema="vermelho"] {
+  --bg: #e84a35;
+  --ink: #f5e6c8;
+  --accent: #ffc43d;
+  --accent-ink: #1e120b;
+  --surface: rgba(54, 12, 8, 0.26);
+  --border-color: rgba(245, 230, 200, 0.55);
+}
+
+.app[data-tema="rosa"] {
+  --bg: #ff3b8d;
+  --ink: #ffffff;
+  --accent: #d9f94e;
+  --accent-ink: #1e120b;
+  --surface: rgba(45, 4, 24, 0.26);
+  --border-color: rgba(255, 255, 255, 0.55);
+}
+
+.app[data-tema="lima"] {
+  --bg: #d9f94e;
+  --ink: #1e120b;
+  --accent: #ff3b8d;
+  --accent-ink: #ffffff;
+  --surface: rgba(30, 18, 11, 0.12);
+  --border-color: rgba(30, 18, 11, 0.38);
+  --poster-shadow: rgba(30, 18, 11, 0.3);
+}
+
+.app[data-tema="couro"] {
+  --bg: #713f2a;
+  --ink: #f5e6c8;
+  --accent: #ff3b8d;
+  --accent-ink: #ffffff;
+  --surface: rgba(26, 12, 7, 0.34);
+  --border-color: rgba(245, 230, 200, 0.45);
+}
+
+.app[data-tema="amarelo"] {
+  --bg: #ffc43d;
+  --ink: #1e120b;
+  --accent: #e84a35;
+  --accent-ink: #f5e6c8;
+  --surface: rgba(30, 18, 11, 0.12);
+  --border-color: rgba(30, 18, 11, 0.42);
+  --poster-shadow: rgba(30, 18, 11, 0.28);
+}
+
+.app[data-tema="contagem"] {
+  --bg: #170d0a;
+  --ink: #f5e6c8;
+  --accent: #d9f94e;
+  --accent-ink: #1e120b;
+  --surface: rgba(245, 230, 200, 0.12);
+  --border-color: rgba(217, 249, 78, 0.55);
+}
+
+.app[data-tema="resumo"] {
+  --bg: #3e2014;
+  --ink: #f5e6c8;
+  --accent: #d9f94e;
+  --accent-ink: #1e120b;
+  --surface: rgba(245, 230, 200, 0.12);
+  --border-color: rgba(245, 230, 200, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #120b08;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  touch-action: manipulation;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container vertical (fullscreen no celular, moldura 460px no desktop) */
+.app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 460px;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+@media (min-width: 520px) {
+  .app {
+    height: min(95dvh, 880px);
+    border-radius: 30px;
+    border: 3px solid rgba(245, 230, 200, 0.28);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* Textura discreta de papel vintage */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Borda interna sutil de pôster western */
+.poster-frame {
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+@media (max-width: 519px) {
+  .poster-frame {
+    inset: calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px);
+    border-radius: 14px;
+  }
+}
+
+/* Formas geométricas pop wrapped + faixas diagonais */
+.bg-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stripe {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  transform: rotate(-10deg);
+}
+
+.stripe-a {
+  top: 12%;
+  height: 58px;
+  background: var(--accent);
+  opacity: 0.16;
+  animation: driftStripe 14s ease-in-out infinite alternate;
+}
+
+.stripe-b {
+  bottom: 11%;
+  height: 34px;
+  background: #ffffff;
+  opacity: 0.08;
+  transform: rotate(7deg);
+}
+
+.bg-arc {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 36px solid var(--accent);
+  opacity: 0.12;
+  right: -150px;
+  top: -120px;
+}
+
+.bg-star {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  color: var(--accent);
+  opacity: 0.22;
+  animation: starPulse 4s ease-in-out infinite alternate;
+}
+
+.bg-star-1 {
+  left: -14px;
+  bottom: 24%;
+}
+
+.bg-star-2 {
+  right: 12px;
+  top: 56%;
+  width: 36px;
+  height: 36px;
+  animation-delay: -1.8s;
+}
+
+/* Barra de progresso estilo Stories (19 segmentos) */
+.stories-bar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 16px;
+  right: 16px;
+  z-index: 12;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.stories-bar.visible {
+  opacity: 1;
+}
+
+.story-seg {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.28;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.story-seg.done {
+  opacity: 0.92;
+}
+
+.story-seg.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.story-seg-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.story-seg.done .story-seg-fill {
+  width: 100%;
+  background: currentColor;
+}
+
+/* Barra superior discreta de modo + botão de configuração */
+.top-meta {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 20px);
+  left: 16px;
+  right: 16px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.top-meta > * {
+  pointer-events: auto;
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--border-color);
+  background: rgba(20, 11, 7, 0.58);
+  color: #f5e6c8;
+  backdrop-filter: blur(6px);
+}
+
+.mode-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffc43d;
+}
+
+.mode-badge.live .dot {
+  background: #d9f94e;
+  box-shadow: 0 0 8px #d9f94e;
+  animation: dotBlink 1.4s ease-in-out infinite;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1.5px solid var(--border-color);
+  background: rgba(20, 11, 7, 0.58);
+  color: #f5e6c8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* Container da tela */
+.screen {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 60px) 18px calc(env(safe-area-inset-bottom) + 18px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.screen.center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.screen.enter {
+  animation: screenIn 0.36s var(--ease-pop) both;
+}
+
+/* Divisor estilo corda western */
+.rope-divider {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -50deg,
+    var(--creme) 0px,
+    var(--creme) 5px,
+    var(--couro) 5px,
+    var(--couro) 9px,
+    var(--amarelo) 9px,
+    var(--amarelo) 12px
+  );
+  opacity: 0.72;
+  margin: 8px 0;
+  border: 1px solid rgba(30, 18, 11, 0.35);
+}
+
+/* Selos e etiquetas */
+.western-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--tinta-escura);
+  box-shadow: 3px 3px 0 var(--tinta-escura);
+}
+
+.cat-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--tinta-escura);
+  color: var(--creme);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  border: 1.5px dashed rgba(245, 230, 200, 0.45);
+}
+
+/* Botões principais */
+.btn {
+  appearance: none;
+  border: 3px solid var(--tinta-escura);
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  min-height: 52px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--tinta-escura);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--tinta-escura);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 var(--tinta-escura);
+}
+
+.btn-secondary {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  font-size: 0.92rem;
+  padding: 12px 18px;
+  min-height: 46px;
+  box-shadow: 0 4px 0 var(--tinta-escura);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 2px dashed var(--border-color);
+  box-shadow: none;
+  font-size: 0.86rem;
+  padding: 10px 14px;
+  min-height: 42px;
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ============================================================================
+   1. ABERTURA — Pôster de festival pop western
+   ============================================================================ */
+.hero-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: auto 0;
+  gap: 10px;
+}
+
+.cuia-hero {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 6px 0 rgba(24, 14, 8, 0.5));
+  animation: cuiaFloat 3.4s ease-in-out infinite;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  background: var(--rosa);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 2px solid var(--tinta-escura);
+  box-shadow: 3px 3px 0 var(--tinta-escura);
+  transform: rotate(-2.2deg);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 10.6vw, 3.05rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--creme);
+  text-shadow:
+    3px 3px 0 var(--tinta-escura),
+    5px 5px 0 var(--couro);
+}
+
+.hero-title .accent-word {
+  display: block;
+  color: var(--lima);
+  font-size: clamp(2.35rem, 11.4vw, 3.35rem);
+  margin-top: 2px;
+  text-shadow:
+    3px 3px 0 var(--tinta-escura),
+    6px 6px 0 var(--rosa);
+}
+
+.hero-ribbon {
+  width: calc(100% + 12px);
+  padding: 7px 12px;
+  background: var(--amarelo);
+  color: var(--tinta-escura);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 2.5px solid var(--tinta-escura);
+  border-bottom: 2.5px solid var(--tinta-escura);
+  transform: rotate(-2deg);
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Arco com os 8 retratos pequenos */
+.avatar-arc {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 92px;
+  margin: 6px auto 8px;
+}
+
+.arc-item {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  transform-origin: center center;
+}
+
+.avatar-arc .avatar-circle {
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  border: 2.5px solid var(--creme);
+  box-shadow: 0 4px 0 var(--tinta-escura);
+}
+
+/* Seletor rápido de modo na abertura */
+.mode-switch {
+  display: flex;
+  width: 100%;
+  background: rgba(20, 11, 7, 0.38);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+
+.mode-pill {
+  flex: 1;
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 6px;
+  background: transparent;
+  color: var(--creme);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.mode-pill.active {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  box-shadow: 0 2px 0 var(--tinta-escura);
+}
+
+.helper-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0.9;
+  max-width: 34ch;
+}
+
+/* Componente reutilizável de foto com fallback para inicial */
+.avatar-circle {
+  position: relative;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid var(--creme);
+  box-shadow: 0 4px 0 var(--tinta-escura);
+}
+
+.avatar-circle img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-circle .avatar-initial {
+  font-family: var(--font-num);
+  line-height: 1;
+  user-select: none;
+}
+
+.avatar-circle.img-ok .avatar-initial {
+  opacity: 0;
+}
+
+/* ============================================================================
+   2. LOBBY DE ESPERA
+   ============================================================================ */
+.lobby-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.lobby-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 7.6vw, 2.2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--tinta-escura);
+  margin: 6px 0 4px;
+}
+
+.room-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border-color);
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.room-code-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.room-code-value {
+  font-family: var(--font-num);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.room-share-btn {
+  appearance: none;
+  border: 2px solid var(--tinta-escura);
+  background: var(--creme);
+  color: var(--tinta-escura);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--tinta-escura);
+}
+
+.room-share-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.connected-box {
+  background: var(--tinta-escura);
+  color: var(--creme);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border: 2px solid var(--accent);
+}
+
+.connected-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.connected-count {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.connected-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(245, 230, 200, 0.2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s var(--ease-pop);
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lobby-card {
+  position: relative;
+  appearance: none;
+  border: 2.5px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  min-height: 60px;
+  font-family: var(--font-ui);
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.lobby-card:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.lobby-card .avatar-circle {
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  border-width: 2px;
+}
+
+.lobby-card.is-online {
+  border-color: var(--lima);
+  background: rgba(30, 18, 11, 0.42);
+}
+
+.lobby-card.is-me {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border-color: var(--tinta-escura);
+  box-shadow: 0 4px 0 var(--tinta-escura);
+}
+
+.lobby-card.is-taken {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.lobby-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.lobby-card-name {
+  font-size: 0.96rem;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lobby-card-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
+}
+
+.tag-pill {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--tinta-escura);
+  color: var(--creme);
+  font-size: 0.6rem;
+  font-weight: 900;
+}
+
+.tag-pill.host {
+  background: var(--amarelo);
+  color: var(--tinta-escura);
+}
+
+.tag-pill.on {
+  background: var(--lima);
+  color: var(--tinta-escura);
+}
+
+.lobby-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.waiting-banner {
+  background: var(--tinta-escura);
+  color: var(--creme);
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.waiting-dots::after {
+  content: "";
+  animation: dots 1.4s steps(4, end) infinite;
+}
+
+/* ============================================================================
+   3. VOTAÇÃO (Pessoas, Opções e Aberta)
+   ============================================================================ */
+.vote-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.q-counter {
+  font-family: var(--font-num);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 2px solid var(--border-color);
+}
+
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--tinta-escura);
+  color: var(--creme);
+  font-family: var(--font-num);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--creme);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.timer-pill.urgent {
+  background: #ff214d;
+  color: #ffffff;
+  border-color: #ffe600;
+  animation: pulseUrgent 0.45s ease-in-out infinite alternate;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.question-text {
+  font-size: clamp(1.38rem, 6.2vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  margin-bottom: 9px;
+  flex-shrink: 0;
+}
+
+.timer-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-color);
+  overflow: hidden;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.2s linear;
+}
+
+/* Grade 2x4 dos 8 amigos */
+.friends-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 10px;
+  align-content: center;
+}
+
+.friend-btn {
+  position: relative;
+  appearance: none;
+  border: 2.5px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 6px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: transform 0.14s var(--ease-pop), opacity 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.friend-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.friend-btn:disabled {
+  cursor: default;
+}
+
+.friend-btn .avatar-circle {
+  width: clamp(50px, 13.5vw, 60px);
+  height: clamp(50px, 13.5vw, 60px);
+  font-size: clamp(1.35rem, 5.2vw, 1.65rem);
+  border-width: 3px;
+}
+
+.friend-btn.selected {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 3.5px solid var(--tinta-escura);
+  box-shadow: 0 5px 0 var(--tinta-escura);
+  transform: scale(1.03);
+  animation: votePop 0.3s var(--ease-pop);
+}
+
+.friend-btn.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--erva);
+  color: var(--lima);
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--tinta-escura);
+}
+
+.friend-btn.dimmed {
+  opacity: 0.4;
+  transform: scale(0.96);
+}
+
+.friend-btn.self-locked {
+  opacity: 0.46;
+  border-style: dashed;
+}
+
+.self-badge {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  font-size: 0.58rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--tinta-escura);
+  color: var(--creme);
+}
+
+.friend-name {
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.vote-status-bar {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.vote-status {
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-color);
+  width: 100%;
+}
+
+.vote-status.confirmed {
+  background: var(--tinta-escura);
+  color: var(--lima);
+  border-color: var(--lima);
+}
+
+/* Opções (Pergunta 15: Melhor rolê) */
+.options-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.option-btn {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  border: 2.5px solid var(--border-color);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s var(--ease-pop), opacity 0.2s ease, background 0.2s ease;
+}
+
+.option-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.option-btn.selected {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 3px solid var(--tinta-escura);
+  box-shadow: 0 5px 0 var(--tinta-escura);
+}
+
+.option-btn.dimmed {
+  opacity: 0.42;
+}
+
+.missing-roles-card {
+  background: var(--tinta-escura);
+  color: var(--creme);
+  border: 2.5px dashed var(--amarelo);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: auto 0;
+}
+
+.missing-roles-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--amarelo);
+  line-height: 1.15;
+}
+
+.missing-roles-card p {
+  font-size: 0.88rem;
+  line-height: 1.38;
+  opacity: 0.92;
+}
+
+/* Resposta aberta */
+.open-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+
+.open-textarea {
+  width: 100%;
+  min-height: 128px;
+  border-radius: 18px;
+  border: 3px solid var(--tinta-escura);
+  background: var(--creme);
+  color: var(--tinta-escura);
+  padding: 14px 16px;
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  resize: none;
+  box-shadow: 0 5px 0 var(--tinta-escura);
+  outline: none;
+}
+
+.open-textarea::placeholder {
+  color: rgba(30, 18, 11, 0.5);
+}
+
+.open-textarea:focus {
+  border-color: var(--rosa);
+}
+
+.char-counter {
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.open-sent-card {
+  background: var(--tinta-escura);
+  color: var(--creme);
+  border: 3px solid var(--lima);
+  border-radius: 20px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
+}
+
+.open-sent-card .quote {
+  margin-top: 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--lima);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* ============================================================================
+   4. CONTAGEM 3, 2, 1
+   ============================================================================ */
+.countdown-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.countdown-burst {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 68%);
+  opacity: 0.25;
+  animation: burstPulse 0.9s var(--ease-pop) both;
+}
+
+.countdown-stripe {
+  position: absolute;
+  width: 140%;
+  height: 92px;
+  background: var(--rosa);
+  opacity: 0.28;
+  transform: rotate(-12deg);
+  animation: flashStripe 0.9s var(--ease-pop) both;
+}
+
+.countdown-num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-num);
+  font-size: clamp(9.5rem, 44vw, 13.5rem);
+  line-height: 0.9;
+  color: var(--accent);
+  text-shadow:
+    6px 6px 0 var(--rosa),
+    12px 12px 0 rgba(0, 0, 0, 0.7);
+  animation: countPop 0.9s var(--ease-pop) both;
+}
+
+.countdown-label {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--creme);
+}
+
+/* ============================================================================
+   5. REVELAÇÃO DO CAMPEÃO & MURAL DE RESPOSTAS ABERTAS
+   ============================================================================ */
+.reveal-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.stamp-frame {
+  position: relative;
+  padding: 16px;
+  margin: 14px 0 14px;
+  border-radius: 26px;
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 4px solid var(--tinta-escura);
+  box-shadow: 7px 7px 0 var(--tinta-escura);
+  animation: winnerDrop 0.6s var(--ease-pop) both;
+}
+
+.stamp-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 18px;
+  border: 2px dashed var(--couro);
+  pointer-events: none;
+}
+
+.stamp-frame .avatar-circle {
+  width: clamp(146px, 42vw, 182px);
+  height: clamp(146px, 42vw, 182px);
+  font-size: clamp(4.2rem, 17vw, 5.4rem);
+  border: 5px solid var(--tinta-escura);
+  box-shadow: none;
+}
+
+.stamp-seal {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--rosa);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--tinta-escura);
+  box-shadow: 3px 3px 0 var(--tinta-escura);
+  white-space: nowrap;
+}
+
+.stamp-cuia {
+  position: absolute;
+  bottom: -16px;
+  right: -12px;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 3px 0 rgba(30, 18, 11, 0.55));
+}
+
+.winner-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 10vw, 2.95rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--poster-shadow);
+  margin-bottom: 8px;
+}
+
+.winner-votes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.05rem;
+  font-weight: 900;
+  border: 2.5px solid var(--tinta-escura);
+  box-shadow: 0 4px 0 var(--tinta-escura);
+  margin-bottom: 10px;
+}
+
+.tie-banner {
+  background: var(--tinta-escura);
+  color: var(--amarelo);
+  border: 2px solid var(--amarelo);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.3;
+  max-width: 34ch;
+  margin-bottom: 12px;
+}
+
+.tie-avatars {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.tie-avatars .avatar-circle {
+  width: 82px;
+  height: 82px;
+  font-size: 2.2rem;
+}
+
+.role-winner-card {
+  width: 100%;
+  padding: 28px 18px;
+  margin: 14px 0 14px;
+  border-radius: 24px;
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 4px solid var(--tinta-escura);
+  box-shadow: 7px 7px 0 var(--tinta-escura);
+  position: relative;
+  animation: winnerDrop 0.6s var(--ease-pop) both;
+}
+
+.role-winner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 7vw, 2.1rem);
+  line-height: 1.15;
+}
+
+/* Mural de respostas abertas */
+.answers-mural {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 10px 0 16px;
+  text-align: left;
+}
+
+.answer-card {
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 2.5px solid var(--tinta-escura);
+  border-radius: 16px;
+  padding: 11px 13px;
+  box-shadow: 4px 4px 0 var(--tinta-escura);
+}
+
+.answer-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.answer-card-head .avatar-circle {
+  width: 28px;
+  height: 28px;
+  font-size: 0.78rem;
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.answer-author {
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--couro);
+}
+
+.answer-body {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.32;
+  word-break: break-word;
+}
+
+.reveal-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* ============================================================================
+   6. RESUMO FINAL
+   ============================================================================ */
+.summary-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 12px 0 16px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(245, 230, 200, 0.12);
+  border: 2px solid var(--border-color);
+  text-align: left;
+}
+
+.summary-item .avatar-circle {
+  width: 44px;
+  height: 44px;
+  font-size: 1.15rem;
+  border-width: 2px;
+}
+
+.summary-item.open-summary {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.summary-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-num {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amarelo);
+}
+
+.summary-q {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.92;
+  margin: 2px 0;
+}
+
+.summary-w {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--lima);
+}
+
+.summary-votes {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--tinta-escura);
+  white-space: nowrap;
+}
+
+.summary-quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  padding-left: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+/* ============================================================================
+   MODAL DE REGRAS E CONFIGURAÇÃO AO VIVO
+   ============================================================================ */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(12, 7, 4, 0.78);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-height: 90%;
+  overflow-y: auto;
+  background: var(--creme);
+  color: var(--tinta-escura);
+  border: 4px solid var(--tinta-escura);
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 var(--couro);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-field label {
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--couro);
+}
+
+.modal-field input,
+.modal-field select,
+.modal-field textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 2px solid var(--tinta-escura);
+  background: #ffffff;
+  color: var(--tinta-escura);
+  padding: 9px 11px;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.modal-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(113, 63, 42, 0.12);
+  border: 1.5px solid var(--couro);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.modal-toggle input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--erva);
+}
+
+.supabase-status {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  border: 2px solid var(--tinta-escura);
+  background: #fff3c4;
+}
+
+.supabase-status.ok {
+  background: #d9f94e;
+}
+
+/* Toast rápido */
+.toast {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 50;
+  background: var(--tinta-escura);
+  color: var(--lima);
+  border: 2px solid var(--lima);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+   ANIMAÇÕES CSS
+   ============================================================================ */
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cuiaFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-6px) rotate(3deg); }
+}
+
+@keyframes driftStripe {
+  from { transform: rotate(-10deg) translateY(-10px); }
+  to   { transform: rotate(-8deg) translateY(12px); }
+}
+
+@keyframes starPulse {
+  from { transform: scale(0.9) rotate(0deg); opacity: 0.16; }
+  to   { transform: scale(1.12) rotate(18deg); opacity: 0.3; }
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@keyframes pulseUrgent {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+@keyframes votePop {
+  0%   { transform: scale(0.92); }
+  65%  { transform: scale(1.06); }
+  100% { transform: scale(1.03); }
+}
+
+@keyframes countPop {
+  0%   { opacity: 0; transform: scale(0.32) rotate(-8deg); }
+  35%  { opacity: 1; transform: scale(1.12) rotate(2deg); }
+  78%  { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0.12; transform: scale(1.42); }
+}
+
+@keyframes burstPulse {
+  0%   { opacity: 0.5; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+
+@keyframes flashStripe {
+  0%   { opacity: 0.48; transform: rotate(-12deg) scaleX(0.4); }
+  100% { opacity: 0.08; transform: rotate(-12deg) scaleX(1.2); }
+}
+
+@keyframes winnerDrop {
+  0%   { opacity: 0; transform: scale(0.55) translateY(-28px) rotate(-4deg); }
+  70%  { opacity: 1; transform: scale(1.04) translateY(3px) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+@keyframes dots {
+  0%   { content: ""; }
+  25%  { content: "."; }
+  50%  { content: ".."; }
+  75%  { content: "..."; }
+}
+
+/* Acessibilidade: respeitar movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ajuste extra para telas bem baixas (ex: 360x640) */
+@media (max-height: 670px) {
+  .screen {
+    padding-top: calc(env(safe-area-inset-top) + 52px);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+  }
+  .cuia-hero {
+    width: 62px;
+    height: 62px;
+  }
+  .avatar-arc {
+    height: 74px;
+  }
+  .avatar-arc .avatar-circle,
+  .arc-item {
+    width: 36px;
+    height: 36px;
+  }
+  .arc-item {
+    margin-left: -18px;
+  }
+  .question-text {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  .friends-grid {
+    gap: 6px 8px;
+  }
+  .friend-btn {
+    min-height: 72px;
+    padding: 5px 4px;
+  }
+  .friend-btn .avatar-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+  .vote-status-bar {
+    margin-top: 7px;
+    gap: 5px;
+  }
+  .btn-ghost {
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 0.78rem;
+  }
+}
+
+/* Identidade do KV Figma Traço de roda */
+:root { --erva:#42632f; --erva-escuro:#34532b; --creme:#f9f5eb; --couro:#34532b; --couro-escuro:#34532b; --vermelho:#42632f; --amarelo:#dfe4d2; --lima:#42632f; --rosa:#42632f; --tinta-escura:#34532b; --bg:#f1ebdd; --ink:#34532b; --accent:#42632f; --accent-ink:#f9f5eb; --surface:#f9f5eb; --surface-strong:#dfe4d2; --border-color:#b1b8a0; --poster-shadow:transparent; --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --font-num:"Space Grotesk","Segoe UI",system-ui,sans-serif; }
+.app[data-tema] { --bg:#f1ebdd; --ink:#34532b; --accent:#42632f; --accent-ink:#f9f5eb; --surface:#f9f5eb; --surface-strong:#dfe4d2; --border-color:#b1b8a0; --poster-shadow:transparent; background:#f1ebdd !important; color:#34532b !important; }
+html,body,.app { background:#f1ebdd; color:#34532b; }
+.screen,.question-text,.hero-title,.winner-name,.summary-title { color:#34532b; }
+.btn,.btn-primary,.btn-main,.start-button { background:#34532b; color:#f9f5eb; border:0; box-shadow:0 4px 0 #263d20; }
+.friend-btn,.player-card,.summary-item,.answer-card { background:#f9f5eb; color:#34532b; border-color:#b1b8a0; box-shadow:none; }
+.friend-btn.selected,.player-card.selected,.friend-btn[aria-pressed="true"] { background:#dfe4d2; color:#34532b; border:2px solid #42632f; }
+.mate-illustration { display:block; width:100%; height:100%; object-fit:contain; }
+.cuia-hero .mate-illustration,.stamp-cuia .mate-illustration { width:100%; height:100%; }
+.hero-kicker { display:flex; align-items:center; justify-content:center; gap:8px; }
+.star-illustration { display:inline-block; width:18px; height:22px; vertical-align:middle; object-fit:contain; }
+/* Layout e contraste alinhados às telas Figma Traço de roda */
+:root{--erva:#42632f;--erva-escuro:#34532b;--creme:#f9f5eb;--couro:#34532b;--couro-escuro:#34532b;--vermelho:#42632f;--amarelo:#dfe4d2;--lima:#42632f;--rosa:#42632f;--tinta-escura:#34532b;--bg:#f1ebdd;--ink:#34532b;--accent:#42632f;--accent-ink:#f9f5eb;--surface:#f9f5eb;--surface-strong:#dfe4d2;--border-color:#b1b8a0;--poster-shadow:transparent;--font-display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--font-num:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+.app[data-tema]{--bg:#f1ebdd;--ink:#34532b;--accent:#42632f;--accent-ink:#f9f5eb;--surface:#f9f5eb;--surface-strong:#dfe4d2;--border-color:#b1b8a0;--poster-shadow:transparent;background:#f1ebdd!important;color:#34532b!important}
+html,body,.app{background:#f1ebdd;color:#34532b}
+.screen{padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 16px);gap:12px}
+.mode-badge{display:none}
+.opening-layout{min-height:100%;display:flex;flex-direction:column;gap:12px;color:#34532b}
+.opening-head{height:34px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #42632f;font-size:12px;line-height:16px;color:#34532b}
+.edition-pill{border-radius:999px;padding:6px 10px;margin-top:-4px;background:#dfe4d2;color:#34532b}
+.opening-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.opening-brand{flex:0 0 auto}
+.opening-title{margin:0;color:#34532b;font:700 clamp(36px,11vw,48px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-1.8px;text-transform:none;text-shadow:none}
+.opening-brand p{margin:2px 0 0;color:#34532b;font-size:14px;font-weight:600}
+.opening-art{flex:1;min-height:220px;display:flex;align-items:center;justify-content:center}
+.cuia-hero{position:relative;width:min(82vw,285px);height:auto;aspect-ratio:342/293;filter:none;animation:none}
+.opening-footer{border-top:1px solid #b1b8a0;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.opening-stats{display:flex;justify-content:space-between;color:#42632f;font-size:12px;line-height:16px}
+.opening-cta{min-height:56px;border:0;border-radius:30px;background:#34532b;color:#f9f5eb;box-shadow:none;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.opening-footer>p{margin:0;color:#42632f;font-size:12px;line-height:16px}
+.opening-settings{font-size:12px;color:#34532b}.opening-settings summary{cursor:pointer;padding:8px 0}
+.lobby-card,.friend-btn{border:1px solid #b1b8a0;background:#f9f5eb;color:#34532b;box-shadow:none;border-radius:16px}
+.lobby-card{min-height:48px;padding:4px 10px;gap:8px}.lobby-card .avatar-circle{width:36px;height:36px}
+.lobby-card.is-me,.friend-btn.selected{background:#dfe4d2;border:2px solid #42632f;color:#34532b}
+.friend-btn{min-height:92px;border-radius:16px;padding:8px;gap:4px}.friend-btn .avatar-circle{width:44px;height:44px;border:0;box-shadow:none}
+.friend-btn.selected::after{background:#42632f;color:#f9f5eb;border:0}
+.question-text,.lobby-title,.winner-name{color:#34532b;text-shadow:none}
+.timer-pill,.connected-count,.q-counter,.tag-pill{background:#dfe4d2;color:#34532b;border:0;box-shadow:none}
+.vote-status-bar,.summary-item,.answer-card,.role-winner-card{background:#f9f5eb;color:#34532b;border-color:#b1b8a0;box-shadow:none}
+.summary-num,.summary-w,.summary-votes,.winner-votes{color:#34532b}.summary-votes{background:#dfe4d2;border-color:#b1b8a0}
+.screen input,.screen textarea{color:#34532b;background:#f9f5eb;border:1px solid #42632f}
+.helper-note{color:#34532b}
+@media(max-height:700px){.opening-art{min-height:150px}.opening-title{font-size:36px}.screen{padding-top:calc(env(safe-area-inset-top) + 12px)}}
+</style>
+<style>
+/* Direção do protótipo Figma: papel claro, verde mate e cartões simples. */
+:root { --erva:#315b2c; --erva-escuro:#24451f; --creme:#f2efdf; --couro:#d9d4bd; --vermelho:#426b38; --amarelo:#d7e8c0; --lima:#d8e6c4; --rosa:#e5eadc; --tinta-escura:#24331f; --bg:#f2efdf; --ink:#315b2c; --accent:#d9e8c5; --surface:rgba(255,255,255,.7); --surface-strong:#fff; --border-color:#d9d4bd; --poster-shadow:rgba(32,52,24,.1); --font-display:"Space Grotesk","Segoe UI",sans-serif; --font-num:"Space Grotesk","Segoe UI",sans-serif; }
+.app { background:#f2efdf!important; color:#315b2c!important; }
+.paper-grain,.poster-frame,.bg-shapes,.stories-bar { display:none!important; }
+.top-meta { background:transparent; }
+.mode-badge { background:#e3e8d8;color:#315b2c;border:1px solid #cbd7be; }
+.icon-btn { background:#fff;color:#315b2c;border-color:#d8ddcc; }
+.screen { padding-top:calc(env(safe-area-inset-top) + 64px)!important; }
+.screen h1,.screen h2,.screen h3,.question-text,.lobby-title { font-family:var(--font-display)!important; letter-spacing:-.04em!important; text-transform:none!important; }
+.btn { background:#315b2c!important;color:#fff!important;border-radius:999px!important;box-shadow:none!important; }
+.btn-secondary,.btn-ghost { background:#fff!important;color:#315b2c!important;border:1px solid #d9d4bd!important; }
+.friend-btn,.lobby-card,.option-btn,.summary-item,.open-box,.winner-card,.missing-roles-card { background:#fff!important;color:#315b2c!important;border:1px solid #dedbc9!important;border-radius:18px!important;box-shadow:0 3px 12px rgba(40,60,30,.06)!important; }
+.friend-btn.selected,.option-btn.selected { background:#e4ecd9!important;border:2px solid #315b2c!important; }
+.vote-status-bar,.timer-pill,.cat-ribbon,.western-chip { background:#e5eadc!important;color:#315b2c!important;border-radius:999px!important; }
+.timer-fill { background:#315b2c!important; }
+.avatar-circle { border:2px solid #fff!important; }
+@media(max-width:480px){ .screen { padding-left:18px!important;padding-right:18px!important; } .friends-grid { gap:10px!important; } }
+</style>
+<style>
+/* Ajuste final de contraste e componentes para o protótipo Traço de roda */
+:root{--bg:#f1ebdd;--ink:#34532b;--accent:#42632f;--accent-ink:#f9f5eb;--surface:#f9f5eb;--surface-strong:#dfe4d2;--border-color:#b1b8a0;--font-display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--font-num:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+html,body{min-height:100%;background:#f1ebdd!important;color:#34532b!important;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+.app,.app[data-tema],.app[data-tema] *{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+.app,.app[data-tema]{background:#f1ebdd!important;color:#34532b!important}
+.screen{width:100%;max-width:480px;margin-inline:auto;box-sizing:border-box;background:#f1ebdd!important;color:#34532b!important;gap:12px}
+.screen h1,.screen h2,.screen h3,.screen p,.screen label,.screen small{color:inherit}
+.screen h1,.screen h2,.screen .question-text,.screen .lobby-title{font-weight:700;letter-spacing:-.035em;text-shadow:none;text-transform:none}
+.btn,.screen button{font-family:inherit}
+.btn:not(.btn-secondary),.opening-cta,.primary-action,.screen .btn-primary{background:#34532b!important;color:#f9f5eb!important;border:1px solid #34532b!important;box-shadow:none!important;text-shadow:none!important}
+.btn-secondary,.screen .btn-secondary{background:#dfe4d2!important;color:#34532b!important;border:1px solid #b1b8a0!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #42632f!important;outline-offset:3px}
+.lobby-header{display:flex;flex-direction:column;gap:8px}.lobby-header .western-chip{align-self:flex-start;background:#dfe4d2;color:#34532b;border:0;box-shadow:none}
+.connected-box{background:transparent;border:0;box-shadow:none;padding:0}.connected-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.connected-hint,.room-code-label,.room-code-value,.lobby-card-status{color:#34532b}
+.lobby-grid{display:grid;grid-template-columns:1fr;gap:4px}.lobby-card{display:flex;align-items:center;text-align:left;min-height:48px;padding:4px 10px;gap:10px;border:1px solid #b1b8a0;border-radius:14px;background:#f9f5eb;color:#34532b;box-shadow:none}.lobby-card.is-online{background:#f9f5eb}.lobby-card.is-me{background:#dfe4d2;border-color:#42632f}.lobby-card:disabled{opacity:.72}.lobby-card-name,.friend-name{color:#34532b;font-weight:700}.tag-pill{background:#dfe4d2;color:#34532b;border:0;box-shadow:none}
+.friends-grid,.friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.friend-btn{position:relative;min-width:0;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;border:1px solid #b1b8a0;border-radius:15px;background:#f9f5eb;color:#34532b;box-shadow:none}.friend-btn .avatar-circle{width:42px;height:42px;border:0;box-shadow:none}.friend-btn.selected{background:#dfe4d2;border:2px solid #42632f}.friend-btn.dimmed{opacity:.68}.friend-btn:disabled{color:#34532b}.friend-btn.selected::after{background:#42632f;color:#f9f5eb;border:0}
+.avatar-circle{flex:none}.timer-pill,.connected-count,.q-counter,.tag-pill,.western-chip{background:#dfe4d2;color:#34532b;border:0;box-shadow:none}.question-text{color:#34532b}.question-meta,.question-hint,.screen .eyebrow,.screen .section-label,.screen .helper-note{color:#42632f}
+.answer-card,.role-winner-card,.summary-item,.vote-status-bar,.missing-roles-card,.room-bar{background:#f9f5eb;color:#34532b;border:1px solid #b1b8a0;box-shadow:none}.summary-item{border-radius:15px}.summary-q,.summary-w,.summary-votes,.summary-num,.summary-quotes,.winner-name,.winner-votes{color:#34532b}.summary-votes{background:#dfe4d2;border:0}.screen input,.screen textarea,.open-textarea{background:#f9f5eb;color:#34532b;border:1px solid #42632f}.screen input::placeholder,.screen textarea::placeholder{color:#52634b;opacity:1}.screen textarea{resize:vertical}.screen .progress-track{background:#dfe4d2}.screen .progress-fill{background:#42632f}
+.screen .footer,.screen .screen-footer,.screen .vote-footer{border-top:1px solid #b1b8a0}.screen .self-badge{background:#dfe4d2;color:#34532b}.screen .status-dot{background:#42632f}
+@media(max-width:360px){.screen{padding-left:16px;padding-right:16px}.friend-btn{min-height:74px}.friend-btn .avatar-circle{width:38px;height:38px}}
+@media(max-height:700px){.screen{gap:8px}.friend-btn{min-height:70px}.friend-btn .avatar-circle{width:38px;height:38px}.opening-art{min-height:145px}}
+
+/* Contagem 3–2–1: leitura forte sobre o fundo claro */
+.countdown-stage{min-height:100%;overflow:hidden;background:#f1ebdd;color:#34532b}
+.countdown-burst{width:min(78vw,320px);height:min(78vw,320px);background:radial-gradient(circle,#dfe4d2 0%,#dfe4d2 52%,transparent 72%);opacity:1}
+.countdown-stripe{height:86px;background:#dfe4d2;opacity:.78;border-block:1px solid #b1b8a0}
+.countdown-num{color:#34532b!important;font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif!important;font-weight:700;text-shadow:0 3px 0 #f9f5eb,0 8px 20px rgba(52,83,43,.12)!important}
+.countdown-label{max-width:90%;color:#34532b!important;font-size:clamp(1rem,4vw,1.2rem);font-weight:700;letter-spacing:.015em;text-transform:none;text-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.countdown-burst,.countdown-stripe,.countdown-num{animation:none!important}}
+
+/* Resposta aberta: formulário compacto e comandos sem sobreposição */
+.screen:has(.open-box){gap:10px!important;overflow-y:auto;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+.screen:has(.open-box) .question-text{margin:0!important;line-height:1.14}
+.screen:has(.open-box) .timer-track{margin:0;flex:0 0 8px}
+.open-box{box-sizing:border-box;flex:0 0 auto!important;min-height:0!important;width:100%;display:flex;flex-direction:column;justify-content:flex-start!important;align-items:stretch;gap:8px!important;margin:2px 0 4px;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#34532b}
+.open-textarea{box-sizing:border-box;width:100%;height:clamp(132px,22vh,176px);min-height:132px;max-height:176px;flex:0 0 auto;resize:vertical;border:1.5px solid #42632f!important;border-radius:16px!important;background:#f9f5eb!important;color:#34532b!important;padding:14px 15px;box-shadow:none!important;font:500 1rem/1.45 'Space Grotesk','Segoe UI',system-ui,sans-serif!important}
+.open-textarea::placeholder{color:#52634b!important;opacity:1}.open-textarea:focus{outline:3px solid #dfe4d2!important;outline-offset:2px;border-color:#34532b!important}
+.char-counter{margin:0 2px 0 auto;color:#34532b;line-height:1.2;font-size:.78rem;font-weight:600}
+#btnEnviarAberta{width:100%;min-height:48px;flex:0 0 auto;margin-top:2px}
+.vote-status-bar{box-sizing:border-box;width:100%;margin:8px 0 0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start;gap:7px!important;flex:0 0 auto;text-align:center}
+.vote-status{box-sizing:border-box;width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;padding:7px 10px;line-height:1.25;color:#34532b!important;background:#f9f5eb!important;border:1px solid #b1b8a0!important;border-radius:999px}
+#btnEncerrarAgora{box-sizing:border-box;width:100%;min-height:44px;flex:0 0 auto;margin:0!important;white-space:normal;line-height:1.2}
+@media(max-height:700px){.screen:has(.open-box){gap:7px!important}.open-textarea{height:112px;min-height:112px}.vote-status-bar{margin-top:4px!important}}
+
+/* Pódio vertical sob o campeão */
+.podium-runners{width:100%;max-width:390px;display:grid;grid-template-columns:1fr;gap:8px;margin:12px auto 2px}
+.podium-runner{min-width:0;min-height:58px;display:grid;grid-template-columns:34px 42px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border:1px solid #b1b8a0;border-radius:16px;background:#f9f5eb;color:#34532b;text-align:left}
+.podium-place{font-size:.9rem;font-weight:700;color:#42632f;text-align:center}.podium-runner .podium-avatar{width:40px;height:40px;border:0;box-shadow:none}.podium-runner-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#34532b;font-size:.95rem;font-weight:700}.podium-runner-votes{padding:6px 9px;border-radius:999px;background:#dfe4d2;color:#34532b;font-size:.78rem;font-weight:700;white-space:nowrap}
+
+/* Contraste dos selos da revelação */
+.winner-votes{background:#42632f!important;color:#ffffff!important;border-color:#34532b!important}
+.stamp-seal{background:#dfe4d2!important;color:#34532b!important;border-color:#34532b!important}
+.tie-banner{background:#34532b!important;color:#ffffff!important;border-color:#dfe4d2!important}
+
+/* Confirmação explícita da escolha */
+.vote-confirm-btn{width:100%;min-height:50px;margin:4px 0 2px;border-radius:999px;background:#34532b!important;color:#f9f5eb!important;border:1px solid #34532b!important;font-size:.92rem;font-weight:700}
+.vote-confirm-btn:disabled{background:#dfe4d2!important;color:#34532b!important;border-color:#b1b8a0!important;opacity:1;cursor:default}
+.vote-confirm-btn:not(:disabled){box-shadow:0 2px 0 rgba(52,83,43,.18)}
+</style>
+</head>
+<body>
+  <main class="app" id="app" data-tema="abertura">
+    <!-- Camadas decorativas Western Neon + Vintage -->
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="bg-arc"></div>
+      <div class="stripe stripe-a"></div>
+      <div class="stripe stripe-b"></div>
+      <svg class="bg-star bg-star-1" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 2l8.5 19.6L61 24.4 45.4 38.6 49.8 59 32 48.2 14.2 59l4.4-20.4L3 24.4l20.5-2.8z"/>
+      </svg>
+      <svg class="bg-star bg-star-2" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 2l8.5 19.6L61 24.4 45.4 38.6 49.8 59 32 48.2 14.2 59l4.4-20.4L3 24.4l20.5-2.8z"/>
+      </svg>
+    </div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="poster-frame" aria-hidden="true"></div>
+
+    <!-- Barra de progresso estilo Stories (19 rodadas) -->
+    <div class="stories-bar" id="storiesBar" aria-hidden="true"></div>
+
+    <!-- Indicador de modo + botão de regras/configuração -->
+    <div class="top-meta">
+      <span class="mode-badge" id="modeBadge">
+        <span class="dot"></span>
+        <span id="modeBadgeText">Demo local</span>
+      </span>
+      <button class="icon-btn" id="btnSettings" type="button" aria-label="Abrir regras e configuração" title="Regras e configuração">⚙</button>
+    </div>
+
+    <!-- Conteúdo dinâmico da tela atual -->
+    <section class="screen" id="screen"></section>
+
+    <!-- Modal de Regras e Configuração -->
+    <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modalTitle">Regras & Sala</h2>
+          <button class="icon-btn" id="btnCloseSettings" type="button" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="supabase-status" id="supabaseStatusBox"></div>
+
+        <div class="modal-field">
+          <label for="inputSala">Código da sala (modo ao vivo)</label>
+          <input id="inputSala" type="text" maxlength="16" placeholder="MATE26" />
+        </div>
+
+        <div class="modal-field">
+          <label for="inputTempoMulti">Tempo múltipla escolha (segundos)</label>
+          <input id="inputTempoMulti" type="number" min="5" max="120" step="1" />
+        </div>
+
+        <div class="modal-field">
+          <label for="inputTempoAberta">Tempo resposta aberta (segundos)</label>
+          <input id="inputTempoAberta" type="number" min="10" max="180" step="5" />
+        </div>
+
+        <label class="modal-toggle">
+          <span>Permitir votar em si mesmo</span>
+          <input id="inputAutovoto" type="checkbox" />
+        </label>
+
+        <label class="modal-toggle">
+          <span>Exigir 8/8 no lobby para iniciar</span>
+          <input id="inputExigirOito" type="checkbox" />
+        </label>
+
+        <div class="modal-field">
+          <label for="inputEmpate">Regra em caso de empate</label>
+          <select id="inputEmpate">
+            <option value="sorteio">Sortear entre os empatados (e avisar)</option>
+            <option value="empate">Declarar empate (coroar todos)</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label for="inputRoles">Opções do Melhor Rolê (uma por linha)</label>
+          <textarea id="inputRoles" rows="3" placeholder="Ex:&#10;Churrasco na casa do Theo&#10;Viagem de julho"></textarea>
+        </div>
+
+        <button class="btn" id="btnSaveSettings" type="button">Salvar ajustes</button>
+        <button class="btn btn-secondary" id="btnResetToStart" type="button">Voltar à abertura</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+// =============================================================================
+// TURMA DO MATE AWARDS — CONFIGURAÇÃO GERAL
+// Edite apenas este arquivo para personalizar amigos, rolês, regras e Supabase.
+// =============================================================================
+
+window.MATE_CONFIG = {
+  titulo: "Turma do Mate Awards",
+  edicao: "2026",
+
+  // ---------------------------------------------------------------------------
+  // 1. SUPABASE REALTIME (para votação ao vivo entre celulares diferentes)
+  // ---------------------------------------------------------------------------
+  // Como obter:
+  // 1) Crie um projeto gratuito em https://supabase.com
+  // 2) Vá em Project Settings -> API
+  // 3) Cole a "Project URL" em `url` e a chave pública `publishableKey`
+  // 4) Publique esta pasta em um endereço HTTPS (Netlify Drop, Vercel, GitHub Pages)
+  // Não é necessário criar tabelas nem rodar SQL: o jogo usa Realtime Presence + Broadcast.
+  supabase: {
+    url: "",     // ex: "https://seuprojeto.supabase.co"
+    publishableKey: "", // ex: "sb_publishable_..."
+    salaPadrao: "MATE26"
+  },
+
+  // ---------------------------------------------------------------------------
+  // 2. REGRAS DA PARTIDA (configuráveis também no painel "Regras" da interface)
+  // ---------------------------------------------------------------------------
+  regras: {
+    tempoMultiplaEscolhaSeg: 40, // Tempo das perguntas de múltipla escolha (segundos)
+    tempoRespostaAbertaSeg: 40,  // Tempo das perguntas de resposta aberta (segundos)
+    permitirAutovoto: true,      // true = pode votar em si mesmo | false = bloqueia o próprio card
+    regraEmpate: "sorteio",      // "sorteio" = sorteia entre empatados e avisa | "empate" = coroa todos os empatados
+    exigirOitoNoLobby: false      // true = anfitrião só libera "Começar votação" quando 8/8 conectarem
+  },
+
+  // ---------------------------------------------------------------------------
+  // 3. PARTICIPANTES E FOTOS (pasta ./fotos ao lado do index.html)
+  //    - fotoVotacao aparece na votação e no lobby
+  //    - fotoPremio aparece apenas na revelação do campeão
+  //    - Se a foto não existir, a inicial do nome aparece sobre a cor da pessoa
+  // ---------------------------------------------------------------------------
+  participantes: [
+    {
+      id: "theo",
+      nome: "Theo",
+      cor: "#E84A35",
+      corTexto: "#F5E6C8",
+      fotoVotacao: "Fotos/Retratos-web/Theo.jpg",
+      fotoPremio: "Fotos/Retratos-web/Theo.jpg"
+    },
+    {
+      id: "henry",
+      nome: "Henry",
+      cor: "#426B38",
+      corTexto: "#F5E6C8",
+      fotoVotacao: "Fotos/Retratos-web/Henry.jpg",
+      fotoPremio: "Fotos/Retratos-web/Henry.jpg"
+    },
+    {
+      id: "maz",
+      nome: "Maz",
+      cor: "#FF3B8D",
+      corTexto: "#FFFFFF",
+      fotoVotacao: "Fotos/Retratos-web/Maz.jpg",
+      fotoPremio: "Fotos/Retratos-web/Maz.jpg"
+    },
+    {
+      id: "bruna",
+      nome: "Bruna",
+      cor: "#713F2A",
+      corTexto: "#F5E6C8",
+      fotoVotacao: "Fotos/Retratos-web/Bruna.jpg",
+      fotoPremio: "Fotos/Retratos-web/Bruna.jpg"
+    },
+    {
+      id: "juan",
+      nome: "Juan",
+      cor: "#FFC43D",
+      corTexto: "#24140B",
+      fotoVotacao: "Fotos/Retratos-web/Juan.jpg",
+      fotoPremio: "Fotos/Retratos-web/Juan.jpg"
+    },
+    {
+      id: "thais",
+      nome: "Thais",
+      cor: "#9D2CE8",
+      corTexto: "#FFFFFF",
+      fotoVotacao: "Fotos/Retratos-web/Thais.jpg",
+      fotoPremio: "Fotos/Retratos-web/Thais.jpg"
+    },
+    {
+      id: "marco",
+      nome: "Marco",
+      cor: "#0099A8",
+      corTexto: "#FFFFFF",
+      fotoVotacao: "Fotos/Retratos-web/Marco.jpg",
+      fotoPremio: "Fotos/Retratos-web/Marco.jpg"
+    },
+    {
+      id: "duda",
+      nome: "Duda",
+      cor: "#D9F94E",
+      corTexto: "#1A240E",
+      fotoVotacao: "Fotos/Retratos-web/Duda.jpg",
+      fotoPremio: "Fotos/Retratos-web/Duda.jpg"
+    }
+  ],
+
+  // ---------------------------------------------------------------------------
+  // 4. OPÇÕES DA PERGUNTA 15 — "Qual foi o melhor rolê do ano?"
+  //    Cadastre os nomes reais dos rolês aqui antes da festa.
+  //    Exemplo: ["Churrasco na laje", "Viagem pra praia", "Noite do truco"]
+  // ---------------------------------------------------------------------------
+  roles2026: ["Igaratá", "Churras no Maz", "Picnic", "Aniversário do Juan", "Aniversário da Bru", "Santos", "Show da Orla 2", "FX Perfect", "Outro"],
+
+  // ---------------------------------------------------------------------------
+  // 5. AS 19 PERGUNTAS (na ordem exata de "Perguntas mate awards.md")
+  //    Tipos:
+  //      - "pessoas": múltipla escolha com os 8 amigos
+  //      - "opcoes":  múltipla escolha usando a lista `roles2026`
+  //      - "aberta":  campo de texto livre (1 envio por participante, sem vencedor)
+  // ---------------------------------------------------------------------------
+  perguntas: [
+    // --- Quem é mais provável de... ---
+    {
+      id: "q1",
+      categoria: "Quem é mais provável de...",
+      texto: "Ser o primeiro a morrer num apocalipse zumbi?",
+      tipo: "pessoas",
+      tema: "verde"
+    },
+    {
+      id: "q2",
+      categoria: "Quem é mais provável de...",
+      texto: "Quem sairia na mão com um canguru e ainda ganharia?",
+      tipo: "pessoas",
+      tema: "vermelho"
+    },
+    {
+      id: "q3",
+      categoria: "Quem é mais provável de...",
+      texto: "Ir preso?",
+      tipo: "pessoas",
+      tema: "rosa"
+    },
+    {
+      id: "q4",
+      categoria: "Quem é mais provável de...",
+      texto: "Dar uma desculpa falsa pra fugir de um rolê?",
+      tipo: "pessoas",
+      tema: "lima"
+    },
+    {
+      id: "q5",
+      categoria: "Quem é mais provável de...",
+      texto: "Chegar mais atrasado?",
+      tipo: "pessoas",
+      tema: "couro"
+    },
+
+    // --- Os prêmios clássicos ---
+    {
+      id: "q6",
+      categoria: "Os prêmios clássicos",
+      texto: "Quem dá os melhores conselhos?",
+      tipo: "pessoas",
+      tema: "amarelo"
+    },
+    {
+      id: "q7",
+      categoria: "Os prêmios clássicos",
+      texto: "Quem dá os piores conselhos?",
+      tipo: "pessoas",
+      tema: "vermelho"
+    },
+    {
+      id: "q8",
+      categoria: "Os prêmios clássicos",
+      texto: "Quem mais acertou no visual em 2026?",
+      tipo: "pessoas",
+      tema: "rosa"
+    },
+    {
+      id: "q9",
+      categoria: "Os prêmios clássicos",
+      texto: "Terrorista da moda 2026: quem cometeu os piores crimes no look?",
+      tipo: "pessoas",
+      tema: "lima"
+    },
+    {
+      id: "q10",
+      categoria: "Os prêmios clássicos",
+      texto: "Quem tira as melhores fotos?",
+      tipo: "pessoas",
+      tema: "verde"
+    },
+    {
+      id: "q11",
+      categoria: "Os prêmios clássicos",
+      texto: "Quem tem o pior gosto pra namorado ou namorada?",
+      tipo: "pessoas",
+      tema: "couro"
+    },
+
+    // --- Situacionais ---
+    {
+      id: "q12",
+      categoria: "Situacionais",
+      texto: "Quem você não deixaria cuidar do seu filho?",
+      tipo: "pessoas",
+      tema: "vermelho"
+    },
+    {
+      id: "q13",
+      categoria: "Situacionais",
+      texto: "Quem te ligaria no meio do date com uma emergência falsa?",
+      tipo: "pessoas",
+      tema: "amarelo"
+    },
+    {
+      id: "q14",
+      categoria: "Situacionais",
+      texto: "Quem mais ia passar vergonha num primeiro encontro?",
+      tipo: "pessoas",
+      tema: "rosa"
+    },
+
+    // --- Do nosso grupo ---
+    {
+      id: "q15",
+      categoria: "Do nosso grupo",
+      texto: "Qual foi o melhor rolê do ano?",
+      tipo: "opcoes",
+      tema: "verde"
+    },
+    {
+      id: "q16",
+      categoria: "Do nosso grupo",
+      texto: "Qual foi a melhor piada interna?",
+      tipo: "aberta",
+      placeholder: "Escreve aquela piada que só a turma entende...",
+      tema: "couro"
+    },
+    {
+      id: "q17",
+      categoria: "Do nosso grupo",
+      texto: "Qual passou a maior vergonha do ano?",
+      tipo: "aberta",
+      placeholder: "Conta o momento mais constrangedor de 2026...",
+      tema: "vermelho"
+    },
+    {
+      id: "q18",
+      categoria: "Do nosso grupo",
+      texto: "Quem mais surpreendeu em 2026?",
+      tipo: "pessoas",
+      tema: "lima"
+    },
+    {
+      id: "q19",
+      categoria: "Do nosso grupo",
+      texto: "Qual foi a melhor frase do ano?",
+      tipo: "aberta",
+      placeholder: "Manda a frase que entrou pra história da roda...",
+      tema: "rosa"
+    }
+  ],
+
+  // Respostas engraçadas usadas apenas na DEMONSTRAÇÃO LOCAL para perguntas abertas
+  respostasDemo: {
+    q16: [
+      "O dia que a bomba entupiu três vezes seguidas",
+      "A teoria do canguru lutador no churrasco",
+      "\"Tô saindo agora\" (ainda estava de toalha)",
+      "O áudio de 7 minutos só pra perguntar a hora",
+      "\"Só mais um mate que eu vou embora\"",
+      "A planilha secreta de rolês furados",
+      "O GPS mandando a gente pra estrada de terra",
+      "A foto tremida que virou figurinha oficial"
+    ],
+    q17: [
+      "Mandou áudio de fofoca no grupo errado",
+      "Tropeçou na frente do date e ainda acenou",
+      "Chamou o garçom de pai na mesa inteira",
+      "Derrubou o chimarrão no próprio tênis branco",
+      "Deu boa noite às 14h num evento sério",
+      "Respondeu story antigo sem querer",
+      "Confundiu o carro e tentou abrir o de um estranho",
+      "Esqueceu o nome da pessoa no meio do parabéns"
+    ],
+    q19: [
+      "\"Se é pra atrasar, que seja com estilo\"",
+      "\"Não sou teimoso, só insisto no erro\"",
+      "\"Confia em mim que vai dar bom\" (não deu)",
+      "\"Trouxe a erva, esqueci a térmica\"",
+      "\"Hoje eu vou cedo\" — saiu às 4h",
+      "\"Isso aí na minha mão é talento\"",
+      "\"Manda a localização que eu chego amanhã\"",
+      "\"Prometo que é a última cuia\""
+    ]
+  }
+};
+
+</script>
+  <script>
+// =============================================================================
+// TURMA DO MATE AWARDS — LÓGICA DO JOGO
+// Suporta:
+//   - Demonstração local (bots simulam lobby, votos e respostas abertas)
+//   - Ao vivo com Supabase Realtime (Presence + Broadcast, zero SQL necessário)
+// =============================================================================
+
+(function () {
+  "use strict";
+
+  const CFG = window.MATE_CONFIG;
+  const PARTICIPANTES = CFG.participantes || [];
+  const PERGUNTAS = CFG.perguntas || [];
+  const TOTAL_PESSOAS = PARTICIPANTES.length;
+
+  // Elementos principais
+  const appEl = document.getElementById("app");
+  const storiesBarEl = document.getElementById("storiesBar");
+  const screenEl = document.getElementById("screen");
+  const modeBadgeEl = document.getElementById("modeBadge");
+  const modeBadgeTextEl = document.getElementById("modeBadgeText");
+  const settingsModalEl = document.getElementById("settingsModal");
+  const supabaseStatusBoxEl = document.getElementById("supabaseStatusBox");
+  const toastEl = document.getElementById("toast");
+
+  // Ilustrações vetoriais exportadas do KV Traço de roda no Figma.
+  const CUIA_SVG = '<img class="mate-illustration" src="assets/cuia-traco-de-roda.svg" alt="" aria-hidden="true" />';
+  const ESTRELA_SVG = '<img class="star-illustration" src="assets/estrela-traco-de-roda.svg" alt="" aria-hidden="true" />';
+
+  // Persistência leve por aba (para sobreviver a reload)
+  const CLIENT_ID = obterOuCriarClientId();
+  const paramsUrl = new URLSearchParams(window.location.search);
+  const salaInicial = sanitizarSala(paramsUrl.get("sala") || CFG.supabase.salaPadrao || "MATE26");
+
+  // Estado central da aplicação
+  const estado = {
+    modo: "demo", // "demo" | "live"
+    fase: "abertura", // abertura | lobby | votacao | contagem | revelacao | resumo
+    sala: salaInicial,
+    regras: {
+      tempoMultiplaEscolhaSeg: Number(CFG.regras.tempoMultiplaEscolhaSeg) || 40,
+      tempoRespostaAbertaSeg: Number(CFG.regras.tempoRespostaAbertaSeg) || 40,
+      permitirAutovoto: CFG.regras.permitirAutovoto !== false,
+      regraEmpate: CFG.regras.regraEmpate === "empate" ? "empate" : "sorteio",
+      exigirOitoNoLobby: CFG.regras.exigirOitoNoLobby !== false
+    },
+    roles2026: Array.isArray(CFG.roles2026) ? [...CFG.roles2026].filter(Boolean) : [],
+
+    // Identidade do jogador atual
+    meuParticipantId: null,
+    souAnfitriao: false,
+
+    // Lobby / Presença: participantId -> { clientId, participantId, isHost, joinedAt, isBot }
+    ocupantes: {},
+
+    // Partida atual
+    indicePergunta: 0,
+    endsAt: 0,
+    duracaoMs: 15000,
+    meuEnvio: null, // { choice, text } quando já respondeu
+    respostasRodada: {}, // voterId -> { voterId, choice, text, sentAt }
+    resultados: [], // array indexado por indicePergunta
+    contagemNumero: 3,
+
+    // Rede Supabase
+    supabaseClient: null,
+    canal: null,
+    conectadoRealtime: false
+  };
+
+  let timerLoop = null;
+  let timerContagem = null;
+  let timersDemo = [];
+  let toastTimeout = null;
+  let storiesMontados = false;
+  let fechandoRodada = false;
+
+  // ===========================================================================
+  // UTILITÁRIOS
+  // ===========================================================================
+
+  function obterOuCriarClientId() {
+    try {
+      const salvo = sessionStorage.getItem("mate_client_id");
+      if (salvo) return salvo;
+      const novo = "c_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      sessionStorage.setItem("mate_client_id", novo);
+      return novo;
+    } catch {
+      return "c_" + Math.random().toString(36).slice(2, 11);
+    }
+  }
+
+  function sanitizarSala(valor) {
+    return (valor || "MATE26")
+      .toUpperCase()
+      .replace(/[^A-Z0-9_-]/g, "")
+      .slice(0, 16) || "MATE26";
+  }
+
+  function escapeHtml(texto) {
+    return String(texto == null ? "" : texto)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function inicial(nome) {
+    return (nome || "?").trim().charAt(0).toUpperCase();
+  }
+
+  function buscarParticipante(id) {
+    return PARTICIPANTES.find((p) => p.id === id) || null;
+  }
+
+  function supabasePublicKey() {
+    const key = CFG.supabase && (CFG.supabase.publishableKey || CFG.supabase.anonKey);
+    return key ? String(key).trim() : "";
+  }
+
+  function supabaseConfigurado() {
+    const url = (CFG.supabase && CFG.supabase.url ? CFG.supabase.url.trim() : "");
+    const key = supabasePublicKey();
+    return Boolean(
+      url &&
+      key &&
+      url.startsWith("http") &&
+      window.supabase &&
+      typeof window.supabase.createClient === "function"
+    );
+  }
+
+  function mostrarToast(mensagem) {
+    toastEl.textContent = mensagem;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2400);
+  }
+
+  function limparTimers() {
+    if (timerLoop) {
+      clearInterval(timerLoop);
+      timerLoop = null;
+    }
+    if (timerContagem) {
+      clearTimeout(timerContagem);
+      timerContagem = null;
+    }
+    timersDemo.forEach((id) => clearTimeout(id));
+    timersDemo = [];
+  }
+
+  function definirTema(tema) {
+    appEl.dataset.tema = tema || "abertura";
+  }
+
+  function animarTela(classesExtras = "") {
+    screenEl.className = "screen" + (classesExtras ? " " + classesExtras : "");
+    void screenEl.offsetWidth;
+    screenEl.classList.add("enter");
+  }
+
+  function atualizarBadgeModo() {
+    const aoVivo = estado.modo === "live";
+    modeBadgeEl.classList.toggle("live", aoVivo);
+    if (aoVivo) {
+      modeBadgeTextEl.textContent = estado.conectadoRealtime
+        ? `Ao vivo • ${estado.sala}`
+        : `Conectando • ${estado.sala}`;
+    } else {
+      modeBadgeTextEl.textContent = "Demo local";
+    }
+  }
+
+  function montarStoriesBase() {
+    if (storiesMontados) return;
+    storiesBarEl.innerHTML = PERGUNTAS.map(
+      (_, i) => `<div class="story-seg" data-seg="${i}"><div class="story-seg-fill"></div></div>`
+    ).join("");
+    storiesMontados = true;
+  }
+
+  function atualizarStories(mostrar, progressoAtualPct = 0) {
+    montarStoriesBase();
+    storiesBarEl.classList.toggle("visible", mostrar);
+    const segs = storiesBarEl.querySelectorAll(".story-seg");
+    segs.forEach((seg, i) => {
+      const fill = seg.firstElementChild;
+      seg.classList.remove("done", "active");
+      if (estado.fase === "resumo" || i < estado.indicePergunta) {
+        seg.classList.add("done");
+        fill.style.width = "100%";
+      } else if (i === estado.indicePergunta && mostrar) {
+        seg.classList.add("active");
+        fill.style.width = `${Math.max(0, Math.min(100, progressoAtualPct))}%`;
+      } else {
+        fill.style.width = "0%";
+      }
+    });
+  }
+
+  // Avatar com foto (votação ou prêmio) + fallback seguro para inicial colorida
+  function avatarHtml(p, usarFotoPremio = false, extraClass = "") {
+    if (!p) return "";
+    const src = usarFotoPremio ? p.fotoPremio : p.fotoVotacao;
+    const alt = escapeHtml(p.nome);
+    const ini = escapeHtml(inicial(p.nome));
+    return `
+      <div class="avatar-circle ${extraClass}" style="background:${escapeHtml(p.cor)}; color:${escapeHtml(p.corTexto || "#FFFFFF")}">
+        <span class="avatar-initial">${ini}</span>
+        ${src ? `<img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" onload="this.parentElement.classList.add('img-ok')" onerror="this.remove()" />` : ""}
+      </div>
+    `;
+  }
+
+  function dispararConfete(intenso = true) {
+    if (typeof window.confetti !== "function") return;
+    const cores = ["#D9F94E", "#FF3B8D", "#FFC43D", "#E84A35", "#F5E6C8", "#426B38"];
+    window.confetti({
+      particleCount: intenso ? 95 : 40,
+      spread: intenso ? 86 : 65,
+      origin: { y: 0.56 },
+      colors: cores
+    });
+    if (intenso) {
+      setTimeout(() => {
+        window.confetti({ particleCount: 55, angle: 60, spread: 62, origin: { x: 0.04, y: 0.65 }, colors: cores });
+        window.confetti({ particleCount: 55, angle: 120, spread: 62, origin: { x: 0.96, y: 0.65 }, colors: cores });
+      }, 240);
+    }
+  }
+
+  // ===========================================================================
+  // SUPABASE REALTIME (Presence + Broadcast)
+  // ===========================================================================
+
+  async function desconectarRealtime() {
+    if (estado.canal && estado.supabaseClient) {
+      try {
+        await estado.supabaseClient.removeChannel(estado.canal);
+      } catch {
+        // ignora erro de cleanup
+      }
+    }
+    estado.canal = null;
+    estado.conectadoRealtime = false;
+    atualizarBadgeModo();
+  }
+
+  async function conectarRealtime() {
+    if (!supabaseConfigurado()) {
+      mostrarToast("Configure URL e Anon Key no config.js");
+      abrirModalConfig();
+      return false;
+    }
+
+    await desconectarRealtime();
+    estado.modo = "live";
+    estado.conectadoRealtime = false;
+    atualizarBadgeModo();
+
+    if (!estado.supabaseClient) {
+      estado.supabaseClient = window.supabase.createClient(
+        CFG.supabase.url.trim(),
+        supabasePublicKey()
+      );
+    }
+
+    const canal = estado.supabaseClient.channel(`mate-awards:${estado.sala}`, {
+      config: {
+        broadcast: { self: true },
+        presence: { key: CLIENT_ID }
+      }
+    });
+
+    canal
+      .on("presence", { event: "sync" }, () => {
+        reconciliarPresenca(canal.presenceState());
+      })
+      .on("broadcast", { event: "round_start" }, ({ payload }) => {
+        if (!payload) return;
+        aplicarInicioRodada(payload);
+      })
+      .on("broadcast", { event: "vote_submit" }, ({ payload }) => {
+        if (!payload) return;
+        receberVoto(payload);
+      })
+      .on("broadcast", { event: "reveal_start" }, ({ payload }) => {
+        if (!payload) return;
+        aplicarRevelacaoRemota(payload);
+      })
+      .on("broadcast", { event: "summary_show" }, ({ payload }) => {
+        if (!payload) return;
+        estado.resultados = payload.resultados || estado.resultados;
+        renderResumo();
+      })
+      .on("broadcast", { event: "game_reset" }, () => {
+        reiniciarParaLobbyLocal();
+      })
+      .on("broadcast", { event: "settings_update" }, ({ payload }) => {
+        if (!payload) return;
+        if (payload.regras) estado.regras = { ...estado.regras, ...payload.regras };
+        if (Array.isArray(payload.roles2026)) estado.roles2026 = payload.roles2026;
+        if (estado.fase === "votacao" && PERGUNTAS[estado.indicePergunta]?.tipo === "opcoes") {
+          renderVotacao(estado.indicePergunta, estado.endsAt, estado.duracaoMs);
+        }
+        mostrarToast("Regras atualizadas pelo anfitrião");
+      })
+      .on("broadcast", { event: "state_request" }, () => {
+        if (estado.souAnfitriao && estado.fase !== "abertura") {
+          enviarBroadcast("state_sync", {
+            fase: estado.fase,
+            indicePergunta: estado.indicePergunta,
+            endsAt: estado.endsAt,
+            duracaoMs: estado.duracaoMs,
+            regras: estado.regras,
+            roles2026: estado.roles2026,
+            resultados: estado.resultados,
+            respostasCount: Object.keys(estado.respostasRodada).length,
+            votantes: Object.keys(estado.respostasRodada)
+          });
+        }
+      })
+      .on("broadcast", { event: "state_sync" }, ({ payload }) => {
+        if (!payload || estado.souAnfitriao) return;
+        if (payload.regras) estado.regras = payload.regras;
+        if (Array.isArray(payload.roles2026)) estado.roles2026 = payload.roles2026;
+        if (Array.isArray(payload.resultados)) estado.resultados = payload.resultados;
+        if (payload.fase === "votacao" && estado.fase === "lobby") {
+          aplicarInicioRodada({
+            roundIndex: payload.indicePergunta,
+            endsAt: payload.endsAt,
+            duracaoMs: payload.duracaoMs,
+            regras: payload.regras,
+            roles2026: payload.roles2026
+          });
+        } else if (payload.fase === "summary" || payload.fase === "resumo") {
+          renderResumo();
+        }
+      });
+
+    estado.canal = canal;
+
+    return new Promise((resolve) => {
+      canal.subscribe(async (status) => {
+        if (status === "SUBSCRIBED") {
+          estado.conectadoRealtime = true;
+          atualizarBadgeModo();
+          await publicarPresenca();
+          enviarBroadcast("state_request", { from: CLIENT_ID });
+          mostrarToast(`Conectado na sala ${estado.sala}!`);
+          resolve(true);
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          estado.conectadoRealtime = false;
+          atualizarBadgeModo();
+          mostrarToast("Erro ao conectar no Supabase. Confira as chaves.");
+          resolve(false);
+        }
+      });
+    });
+  }
+
+  async function publicarPresenca() {
+    if (estado.modo !== "live" || !estado.canal || !estado.conectadoRealtime) return;
+    try {
+      await estado.canal.track({
+        clientId: CLIENT_ID,
+        participantId: estado.meuParticipantId,
+        isHost: estado.souAnfitriao,
+        joinedAt: estado._joinedAt || Date.now()
+      });
+    } catch {
+      // ignora falha transitória
+    }
+  }
+
+  function reconciliarPresenca(presenceState) {
+    const lista = [];
+    Object.values(presenceState || {}).forEach((arr) => {
+      (arr || []).forEach((item) => {
+        if (item && item.clientId) lista.push(item);
+      });
+    });
+
+    // Ordena por quem entrou primeiro para resolver disputas pelo mesmo nome
+    lista.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || a.clientId.localeCompare(b.clientId));
+
+    const novosOcupantes = {};
+    let meuNomeConflitou = false;
+    let hostEncontrado = null;
+
+    lista.forEach((p) => {
+      if (p.isHost && !hostEncontrado) hostEncontrado = p.clientId;
+      if (!p.participantId) return;
+      if (!novosOcupantes[p.participantId]) {
+        novosOcupantes[p.participantId] = { ...p, isBot: false };
+      } else if (p.clientId === CLIENT_ID) {
+        meuNomeConflitou = true;
+      }
+    });
+
+    estado.ocupantes = novosOcupantes;
+
+    // Se outra pessoa garantiu meu nome primeiro, libera localmente e avisa
+    if (meuNomeConflitou) {
+      estado.meuParticipantId = null;
+      mostrarToast("Esse nome acabou de ser escolhido por outro celular!");
+      publicarPresenca();
+    }
+
+    // Se sou anfitrião mas existe outro anfitrião mais antigo, cede o controle
+    if (estado.souAnfitriao && hostEncontrado && hostEncontrado !== CLIENT_ID) {
+      estado.souAnfitriao = false;
+      publicarPresenca();
+    }
+
+    if (estado.fase === "lobby") {
+      renderLobby();
+    }
+  }
+
+  function enviarBroadcast(evento, payload) {
+    if (estado.modo !== "live" || !estado.canal || !estado.conectadoRealtime) return;
+    estado.canal.send({
+      type: "broadcast",
+      event: evento,
+      payload
+    });
+  }
+
+  function temAnfitriaoAtivo() {
+    if (estado.modo === "demo") return true;
+    return Object.values(estado.ocupantes).some((o) => o.isHost) || estado.souAnfitriao;
+  }
+
+  // ===========================================================================
+  // SIMULAÇÃO LOCAL (DEMONSTRAÇÃO)
+  // ===========================================================================
+
+  function iniciarEntradaDemoLobby() {
+    timersDemo.forEach((id) => clearTimeout(id));
+    timersDemo = [];
+
+    const bots = PARTICIPANTES.filter((p) => p.id !== estado.meuParticipantId);
+    bots.forEach((bot, idx) => {
+      if (estado.ocupantes[bot.id]) return;
+      const delay = 450 + idx * 650;
+      const id = setTimeout(() => {
+        if (estado.fase !== "lobby" || estado.modo !== "demo") return;
+        if (!estado.ocupantes[bot.id]) {
+          estado.ocupantes[bot.id] = {
+            clientId: "bot_" + bot.id,
+            participantId: bot.id,
+            isHost: false,
+            joinedAt: Date.now(),
+            isBot: true
+          };
+          renderLobby();
+        }
+      }, delay);
+      timersDemo.push(id);
+    });
+  }
+
+  function completarOitoDemo() {
+    if (!estado.meuParticipantId) {
+      estado.meuParticipantId = PARTICIPANTES[0].id;
+      estado.souAnfitriao = true;
+    }
+    PARTICIPANTES.forEach((p) => {
+      if (!estado.ocupantes[p.id]) {
+        estado.ocupantes[p.id] = {
+          clientId: p.id === estado.meuParticipantId ? CLIENT_ID : "bot_" + p.id,
+          participantId: p.id,
+          isHost: p.id === estado.meuParticipantId,
+          joinedAt: Date.now(),
+          isBot: p.id !== estado.meuParticipantId
+        };
+      }
+    });
+    renderLobby();
+    mostrarToast("Os 8 amigos entraram na demo!");
+  }
+
+  function agendarRespostasDemo(pergunta, roundIndex) {
+    const bots = PARTICIPANTES.filter((p) => p.id !== estado.meuParticipantId);
+    const duracao = estado.duracaoMs;
+    const favorito = PARTICIPANTES[Math.floor(Math.random() * PARTICIPANTES.length)].id;
+    const roleFavorito = estado.roles2026.length
+      ? estado.roles2026[Math.floor(Math.random() * estado.roles2026.length)]
+      : null;
+    const poolAberta = [...((CFG.respostasDemo && CFG.respostasDemo[pergunta.id]) || [
+      "Momento histórico da Turma do Mate!",
+      "Essa ninguém esquece em 2026"
+    ])];
+
+    bots.forEach((bot, idx) => {
+      const atraso = 700 + Math.floor(Math.random() * Math.max(1200, duracao - 2400));
+      const tid = setTimeout(() => {
+        if (estado.fase !== "votacao" || estado.indicePergunta !== roundIndex) return;
+        if (pergunta.tipo === "pessoas") {
+          let candidatos = PARTICIPANTES.map((p) => p.id);
+          if (!estado.regras.permitirAutovoto) {
+            candidatos = candidatos.filter((id) => id !== bot.id);
+          }
+          const escolheFav = Math.random() < 0.42 && candidatos.includes(favorito);
+          const alvo = escolheFav ? favorito : candidatos[Math.floor(Math.random() * candidatos.length)];
+          receberVoto({ roundIndex, voterId: bot.id, tipo: "pessoas", choice: alvo });
+        } else if (pergunta.tipo === "opcoes" && estado.roles2026.length > 0) {
+          const alvo = Math.random() < 0.48
+            ? roleFavorito
+            : estado.roles2026[Math.floor(Math.random() * estado.roles2026.length)];
+          receberVoto({ roundIndex, voterId: bot.id, tipo: "opcoes", choice: alvo });
+        } else if (pergunta.tipo === "aberta") {
+          const frase = poolAberta[idx % poolAberta.length];
+          receberVoto({ roundIndex, voterId: bot.id, tipo: "aberta", text: frase });
+        }
+      }, atraso);
+      timersDemo.push(tid);
+    });
+  }
+
+  // ===========================================================================
+  // TELA 1: ABERTURA (Pôster Western Neon)
+  // ===========================================================================
+
+  function renderAbertura() {
+    limparTimers();
+    estado.fase = "abertura";
+    definirTema("abertura");
+    atualizarStories(false);
+    atualizarBadgeModo();
+
+    // Arco dos 8 retratos pequenos abaixo do título (distribuídos sem cobrir letras)
+    const total = PARTICIPANTES.length;
+    const arcoHtml = PARTICIPANTES.map((p, i) => {
+      const t = (i / (total - 1)) * 2 - 1; // -1 .. +1
+      const x = t * 147;
+      const y = (1 - t * t) * -32 + 32; // arco em U suave
+      const rot = t * 10;
+      return `
+        <div class="arc-item" style="transform: translate(${x.toFixed(1)}px, ${(-y).toFixed(1)}px) rotate(${rot.toFixed(1)}deg);">
+          ${avatarHtml(p, false)}
+        </div>
+      `;
+    }).join("");
+
+    const supaOk = supabaseConfigurado();
+
+    screenEl.innerHTML = `
+      <div class="opening-layout">
+        <header class="opening-head"><span>TURMA DO MATE</span><span class="edition-pill">EDIÇÃO ${escapeHtml(CFG.edicao)}</span></header>
+        <section class="opening-main"><div class="opening-brand"><h1 class="opening-title">Mate Awards</h1><p>A premiação da turma</p></div><div class="opening-art"><div class="cuia-hero">${CUIA_SVG}</div></div></section>
+        <footer class="opening-footer"><div class="opening-stats"><span>${TOTAL_PESSOAS} AMIGOS</span><span>${PERGUNTAS.length} CATEGORIAS</span></div><button class="btn opening-cta" id="btnComecar" type="button">Entrar no jogo</button><p>A RODA VAI COMEÇAR</p>
+          <details class="opening-settings"><summary>Modo: ${estado.modo === "demo" ? "Demo local" : "Ao vivo"} · Configurar</summary><div class="mode-switch" role="group" aria-label="Modo de jogo"><button class="mode-pill ${estado.modo === "demo" ? "active" : ""}" id="btnModoDemo" type="button">Demo local</button><button class="mode-pill ${estado.modo === "live" ? "active" : ""}" id="btnModoLive" type="button">Ao vivo</button></div><p class="helper-note" id="aberturaNota">${estado.modo === "demo" ? "Os outros 7 amigos entram por simulação." : supaOk ? `Sala ${escapeHtml(estado.sala)} pronta para conectar.` : "Configure a conexão Supabase para jogar em celulares diferentes."}</p></details></footer>
+      </div>
+    `;
+    animarTela("center");
+
+    document.getElementById("btnModoDemo").addEventListener("click", async () => {
+      await desconectarRealtime();
+      estado.modo = "demo";
+      renderAbertura();
+    });
+
+    document.getElementById("btnModoLive").addEventListener("click", () => {
+      if (!supaOk) {
+        mostrarToast("Falta configurar o Supabase no config.js");
+        abrirModalConfig();
+        return;
+      }
+      estado.modo = "live";
+      renderAbertura();
+    });
+
+    document.getElementById("btnComecar").addEventListener("click", async () => {
+      if (estado.modo === "live") {
+        const ok = await conectarRealtime();
+        if (!ok) return;
+      } else {
+        estado.ocupantes = {};
+        estado.meuParticipantId = null;
+        estado.souAnfitriao = true;
+      }
+      renderLobby();
+    });
+  }
+
+  // ===========================================================================
+  // TELA 2: LOBBY DE ESPERA (8 participantes + anfitrião)
+  // ===========================================================================
+
+  function renderLobby() {
+    estado.fase = "lobby";
+    definirTema("lobby");
+    atualizarStories(false);
+    atualizarBadgeModo();
+
+    const conectados = Object.keys(estado.ocupantes).length;
+    const pct = Math.round((conectados / TOTAL_PESSOAS) * 100);
+    const falta = Math.max(0, TOTAL_PESSOAS - conectados);
+    const podeIniciar = estado.regras.exigirOitoNoLobby ? conectados >= TOTAL_PESSOAS : conectados >= 1;
+    const jaTemHost = temAnfitriaoAtivo();
+
+    const cardsHtml = PARTICIPANTES.map((p) => {
+      const ocupante = estado.ocupantes[p.id];
+      const souEu = estado.meuParticipantId === p.id;
+      const ocupadoPorOutro = Boolean(ocupante && !souEu);
+      const classes = ["lobby-card"];
+      if (ocupante) classes.push("is-online");
+      if (souEu) classes.push("is-me");
+      if (ocupadoPorOutro) classes.push("is-taken");
+
+      const badges = [];
+      if (souEu) badges.push(`<span class="tag-pill">Você</span>`);
+      if (ocupante?.isHost || (souEu && estado.souAnfitriao)) badges.push(`<span class="tag-pill host">Anfitrião</span>`);
+      else if (ocupante) badges.push(`<span class="tag-pill on">Online</span>`);
+
+      return `
+        <button class="${classes.join(" ")}" type="button" data-pid="${escapeHtml(p.id)}" ${ocupadoPorOutro ? "disabled" : ""}>
+          ${avatarHtml(p, false)}
+          <div class="lobby-card-info">
+            <div class="lobby-card-name">${escapeHtml(p.nome)}</div>
+            <div class="lobby-card-status">
+              ${badges.length ? badges.join("") : "<span>Toque pra entrar</span>"}
+            </div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    const linkConvite = `${window.location.origin}${window.location.pathname}?sala=${encodeURIComponent(estado.sala)}`;
+
+    screenEl.innerHTML = `
+      <div class="lobby-header">
+        <span class="western-chip">★ Sala do Mate ★</span>
+        <h1 class="lobby-title">Lobby da Turma</h1>
+      </div>
+
+      ${estado.modo === "live" ? `
+        <div class="room-bar">
+          <div>
+            <div class="room-code-label">Código da sala</div>
+            <div class="room-code-value">${escapeHtml(estado.sala)}</div>
+          </div>
+          <button class="room-share-btn" id="btnCopiarLink" type="button">Copiar link</button>
+        </div>
+      ` : ""}
+
+      <div class="connected-box">
+        <div class="connected-top">
+          <span class="connected-count">${conectados} de ${TOTAL_PESSOAS} conectados</span>
+          <span class="connected-hint">${falta === 0 ? "Turma pronta!" : `Falta${falta === 1 ? "" : "m"} ${falta} para completar`}</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <div class="lobby-grid">${cardsHtml}</div>
+
+      <div class="lobby-footer">
+        ${!estado.meuParticipantId ? `
+          <div class="waiting-banner">Escolha seu nome acima para entrar</div>
+        ` : estado.souAnfitriao ? `
+          <button class="btn" id="btnIniciarVotacao" type="button" ${podeIniciar ? "" : "disabled"}>
+            ${podeIniciar ? "Começar votação" : `Aguardando ${falta} ${falta === 1 ? "amigo" : "amigos"}`}
+          </button>
+        ` : `
+          <div class="waiting-banner">
+            Aguardando o anfitrião<span class="waiting-dots"></span>
+          </div>
+        `}
+
+        ${estado.modo === "live" && !jaTemHost && estado.meuParticipantId ? `
+          <button class="btn btn-secondary" id="btnAssumirHost" type="button">Assumir como anfitrião</button>
+        ` : ""}
+
+        ${estado.modo === "demo" && conectados < TOTAL_PESSOAS ? `
+          <button class="btn btn-secondary" id="btnCompletarDemo" type="button">Simular os 8 conectados agora</button>
+        ` : ""}
+
+        <button class="btn btn-ghost" id="btnVoltarAbertura" type="button">← Voltar à abertura</button>
+      </div>
+    `;
+
+    // Bind de seleção de nome
+    screenEl.querySelectorAll(".lobby-card").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.dataset.pid;
+        const ocupante = estado.ocupantes[pid];
+        if (ocupante && ocupante.clientId !== CLIENT_ID && estado.meuParticipantId !== pid) {
+          mostrarToast("Esse nome já está ocupado!");
+          return;
+        }
+
+        // Remove vaga anterior se trocou de nome
+        if (estado.meuParticipantId && estado.meuParticipantId !== pid) {
+          delete estado.ocupantes[estado.meuParticipantId];
+        }
+
+        estado.meuParticipantId = pid;
+        estado._joinedAt = Date.now();
+
+        if (estado.modo === "demo") {
+          estado.souAnfitriao = true;
+          estado.ocupantes[pid] = {
+            clientId: CLIENT_ID,
+            participantId: pid,
+            isHost: true,
+            joinedAt: estado._joinedAt,
+            isBot: false
+          };
+          renderLobby();
+          iniciarEntradaDemoLobby();
+        } else {
+          // No modo ao vivo, primeiro sem host pode assumir (ou se já vier ?host=1)
+          if (!Object.values(estado.ocupantes).some((o) => o.isHost) && !estado.souAnfitriao) {
+            if (paramsUrl.get("host") === "1" || Object.keys(estado.ocupantes).length === 0) {
+              estado.souAnfitriao = true;
+            }
+          }
+          estado.ocupantes[pid] = {
+            clientId: CLIENT_ID,
+            participantId: pid,
+            isHost: estado.souAnfitriao,
+            joinedAt: estado._joinedAt,
+            isBot: false
+          };
+          await publicarPresenca();
+          renderLobby();
+        }
+      });
+    });
+
+    const btnCopiar = document.getElementById("btnCopiarLink");
+    if (btnCopiar) {
+      btnCopiar.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(linkConvite);
+          mostrarToast("Link da sala copiado!");
+        } catch {
+          mostrarToast(`Compartilhe: ?sala=${estado.sala}`);
+        }
+      });
+    }
+
+    const btnHost = document.getElementById("btnAssumirHost");
+    if (btnHost) {
+      btnHost.addEventListener("click", async () => {
+        estado.souAnfitriao = true;
+        await publicarPresenca();
+        renderLobby();
+        mostrarToast("Você agora é o anfitrião!");
+      });
+    }
+
+    const btnDemo = document.getElementById("btnCompletarDemo");
+    if (btnDemo) btnDemo.addEventListener("click", completarOitoDemo);
+
+    const btnIniciar = document.getElementById("btnIniciarVotacao");
+    if (btnIniciar) {
+      btnIniciar.addEventListener("click", () => {
+        iniciarRodadaComoAnfitriao(0);
+      });
+    }
+
+    document.getElementById("btnVoltarAbertura").addEventListener("click", async () => {
+      await desconectarRealtime();
+      renderAbertura();
+    });
+  }
+
+  // ===========================================================================
+  // TELA 3: VOTAÇÃO SINCRONIZADA (Pessoas, Opções e Aberta)
+  // ===========================================================================
+
+  function iniciarRodadaComoAnfitriao(indice) {
+    const pergunta = PERGUNTAS[indice];
+    if (!pergunta) {
+      finalizarJogoComoAnfitriao();
+      return;
+    }
+    const duracaoSeg = pergunta.tipo === "aberta"
+      ? estado.regras.tempoRespostaAbertaSeg
+      : estado.regras.tempoMultiplaEscolhaSeg;
+    const duracaoMs = Math.max(5, duracaoSeg) * 1000;
+    const endsAt = Date.now() + duracaoMs;
+
+    const payload = {
+      roundIndex: indice,
+      endsAt,
+      duracaoMs,
+      regras: { ...estado.regras },
+      roles2026: [...estado.roles2026]
+    };
+
+    if (estado.modo === "live") {
+      enviarBroadcast("round_start", payload);
+    } else {
+      aplicarInicioRodada(payload);
+    }
+  }
+
+  function aplicarInicioRodada(payload) {
+    limparTimers();
+    fechandoRodada = false;
+    estado.indicePergunta = payload.roundIndex;
+    estado.endsAt = payload.endsAt;
+    estado.duracaoMs = payload.duracaoMs || 40000;
+    if (payload.regras) estado.regras = { ...estado.regras, ...payload.regras };
+    if (Array.isArray(payload.roles2026)) estado.roles2026 = [...payload.roles2026];
+    estado.meuEnvio = null;
+    estado.escolhaPendente = null;
+    estado.respostasRodada = {};
+
+    const pergunta = PERGUNTAS[estado.indicePergunta];
+    renderVotacao(estado.indicePergunta, estado.endsAt, estado.duracaoMs);
+
+    if (estado.modo === "demo") {
+      agendarRespostasDemo(pergunta, estado.indicePergunta);
+    }
+  }
+
+  function renderVotacao(indice, endsAt, duracaoMs) {
+    estado.fase = "votacao";
+    const pergunta = PERGUNTAS[indice];
+    definirTema(pergunta.tema || "verde");
+    atualizarStories(true, 0);
+
+    const numFmt = String(indice + 1).padStart(2, "0");
+    const totFmt = String(PERGUNTAS.length).padStart(2, "0");
+    const totalRecebidos = Object.keys(estado.respostasRodada).length;
+
+    let corpoHtml = "";
+    let confirmacaoHtml = "";
+    if (estado.escolhaPendente == null && estado.meuEnvio?.choice) estado.escolhaPendente = estado.meuEnvio.choice;
+
+    if (pergunta.tipo === "pessoas") {
+      const cards = PARTICIPANTES.map((p) => {
+        const ehEu = p.id === estado.meuParticipantId;
+        const travadoAutovoto = ehEu && !estado.regras.permitirAutovoto;
+        const escolhido = (estado.escolhaPendente ?? estado.meuEnvio?.choice) === p.id;
+        const classes = ["friend-btn"];
+        if (escolhido) classes.push("selected");
+        else if (estado.escolhaPendente ?? estado.meuEnvio) classes.push("dimmed");
+        if (travadoAutovoto) classes.push("self-locked");
+
+        return `
+          <button
+            class="${classes.join(" ")}"
+            type="button"
+            data-choice="${escapeHtml(p.id)}"
+            ${travadoAutovoto ? "disabled" : ""}
+          >
+            ${ehEu ? `<span class="self-badge">Você</span>` : ""}
+            ${avatarHtml(p, false)}
+            <span class="friend-name">${escapeHtml(p.nome)}</span>
+          </button>
+        `;
+      }).join("");
+      corpoHtml = `<div class="friends-grid">${cards}</div>`;
+      const votoMudou = !estado.meuEnvio || estado.escolhaPendente !== estado.meuEnvio.choice;
+      confirmacaoHtml = `<button class="btn vote-confirm-btn" id="btnConfirmarVoto" type="button" ${!estado.escolhaPendente || !votoMudou ? "disabled" : ""}>${estado.meuEnvio ? (votoMudou ? "Confirmar alteração" : "Voto confirmado") : "Confirmar voto"}</button>`;
+    } else if (pergunta.tipo === "opcoes") {
+      if (estado.roles2026.length === 0) {
+        corpoHtml = `
+          <div class="missing-roles-card">
+            <h3>⚠ Faltam os nomes dos rolês!</h3>
+            <p>A pergunta 15 usa a lista <strong>roles2026</strong> em <code>config.js</code>, que ainda está vazia.</p>
+            ${estado.souAnfitriao ? `
+              <textarea id="quickRolesInput" class="open-textarea" style="min-height:84px; font-size:0.9rem;" placeholder="Cole um rolê por linha para testar agora..."></textarea>
+              <button class="btn" id="btnSalvarRolesRapido" type="button">Liberar opções agora</button>
+              <button class="btn btn-secondary" id="btnPularRoles" type="button">Pular esta rodada por enquanto</button>
+            ` : `
+              <p style="color:#34532B; font-weight:700;">Aguardando o anfitrião cadastrar ou pular esta rodada...</p>
+            `}
+          </div>
+        `;
+      } else {
+        const opts = estado.roles2026.map((opt) => {
+          const escolhido = (estado.escolhaPendente ?? estado.meuEnvio?.choice) === opt;
+          const classes = ["option-btn"];
+          if (escolhido) classes.push("selected");
+          else if (estado.meuEnvio) classes.push("dimmed");
+          return `
+            <button class="${classes.join(" ")}" type="button" data-role="${escapeHtml(opt)}" ${""}>
+              <span>${escapeHtml(opt)}</span>
+              <span>${escolhido ? "✓" : "★"}</span>
+            </button>
+          `;
+        }).join("");
+        corpoHtml = `<div class="options-list">${opts}</div>`;
+        const votoMudou = !estado.meuEnvio || estado.escolhaPendente !== estado.meuEnvio.choice;
+        confirmacaoHtml = `<button class="btn vote-confirm-btn" id="btnConfirmarVoto" type="button" ${!estado.escolhaPendente || !votoMudou ? "disabled" : ""}>${estado.meuEnvio ? (votoMudou ? "Confirmar alteração" : "Voto confirmado") : "Confirmar voto"}</button>`;
+      }
+    } else if (pergunta.tipo === "aberta") {
+      if (estado.meuEnvio) {
+        corpoHtml = `
+          <div class="open-box">
+            <div class="open-sent-card">
+              <span class="western-chip">✓ Resposta enviada</span>
+              <p class="quote">“${escapeHtml(estado.meuEnvio.text)}”</p>
+            </div>
+          </div>
+        `;
+      } else {
+        corpoHtml = `
+          <div class="open-box">
+            <textarea
+              id="openAnswerInput"
+              class="open-textarea"
+              maxlength="160"
+              placeholder="${escapeHtml(pergunta.placeholder || "Escreva sua resposta...")}"
+            ></textarea>
+            <div class="char-counter"><span id="charCount">0</span>/160</div>
+            <button class="btn" id="btnEnviarAberta" type="button">Enviar resposta</button>
+          </div>
+        `;
+      }
+    }
+
+    const semRoles = pergunta.tipo === "opcoes" && estado.roles2026.length === 0;
+    const statusTexto = textoStatusVotacao(pergunta, totalRecebidos);
+
+    screenEl.innerHTML = `
+      <div class="vote-top">
+        <span class="q-counter">${numFmt} / ${totFmt}</span>
+        <span class="timer-pill" id="timerPill">⏱ <span id="timerNum">--</span>s</span>
+      </div>
+      <div class="question-meta">
+        <span class="cat-ribbon">${escapeHtml(pergunta.categoria)}</span>
+        ${pergunta.tipo === "aberta" ? `<span class="western-chip" style="font-size:0.65rem; padding:3px 9px;">Resposta aberta</span>` : ""}
+      </div>
+      <h2 class="question-text">${escapeHtml(pergunta.texto)}</h2>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+      ${corpoHtml}
+      ${confirmacaoHtml}
+      <div class="vote-status-bar">
+        <div class="vote-status ${estado.meuEnvio && (pergunta.tipo === "aberta" || estado.escolhaPendente === estado.meuEnvio.choice) ? "confirmed" : ""}" id="voteStatus">${statusTexto}</div>
+        ${estado.souAnfitriao && !semRoles ? `
+          <button class="btn btn-ghost" id="btnEncerrarAgora" type="button">Encerrar rodada agora</button>
+        ` : ""}
+      </div>
+    `;
+    animarTela();
+
+    // Eventos de voto (pessoas)
+    screenEl.querySelectorAll("[data-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (estado.fase !== "votacao") return;
+        estado.escolhaPendente = btn.dataset.choice;
+        renderVotacao(indice, endsAt, duracaoMs);
+      });
+    });
+
+    // Eventos de voto (opções / rolês)
+    screenEl.querySelectorAll("[data-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (estado.fase !== "votacao") return;
+        estado.escolhaPendente = btn.dataset.role;
+        renderVotacao(indice, endsAt, duracaoMs);
+      });
+    });
+
+    const btnConfirmarVoto = document.getElementById("btnConfirmarVoto");
+    if (btnConfirmarVoto) {
+      btnConfirmarVoto.addEventListener("click", () => {
+        if (estado.fase !== "votacao" || !estado.escolhaPendente) return;
+        if (estado.meuEnvio && estado.meuEnvio.choice === estado.escolhaPendente) return;
+        const tipo = pergunta.tipo === "opcoes" ? "opcoes" : "pessoas";
+        registrarMeuEnvio({ tipo, choice: estado.escolhaPendente });
+        if (estado.fase === "votacao") renderVotacao(indice, endsAt, duracaoMs);
+      });
+    }
+
+    // Cadastro rápido de rolês na hora (pergunta 15 vazia)
+    const btnQuickRoles = document.getElementById("btnSalvarRolesRapido");
+    if (btnQuickRoles) {
+      btnQuickRoles.addEventListener("click", () => {
+        const raw = document.getElementById("quickRolesInput").value;
+        const lista = raw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 8);
+        if (lista.length < 2) {
+          mostrarToast("Coloque pelo menos 2 rolês (um por linha)");
+          return;
+        }
+        estado.roles2026 = lista;
+        if (estado.modo === "live") {
+          enviarBroadcast("settings_update", { roles2026: lista });
+        }
+        iniciarRodadaComoAnfitriao(indice);
+      });
+    }
+
+    const btnPularRoles = document.getElementById("btnPularRoles");
+    if (btnPularRoles) {
+      btnPularRoles.addEventListener("click", () => {
+        fechandoRodada = true;
+        limparTimers();
+        const result = {
+          tipo: "opcoes_pendente",
+          pergunta,
+          respostas: []
+        };
+        dispararRevelacaoComoAnfitriao(indice, result);
+      });
+    }
+
+    // Resposta aberta
+    const openInput = document.getElementById("openAnswerInput");
+    const charCount = document.getElementById("charCount");
+    const btnEnviarAberta = document.getElementById("btnEnviarAberta");
+    if (openInput && charCount) {
+      openInput.addEventListener("input", () => {
+        charCount.textContent = String(openInput.value.length);
+      });
+    }
+    if (btnEnviarAberta && openInput) {
+      btnEnviarAberta.addEventListener("click", () => {
+        const text = openInput.value.trim();
+        if (!text) {
+          mostrarToast("Escreve uma resposta antes de enviar!");
+          return;
+        }
+        registrarMeuEnvio({ tipo: "aberta", text });
+        renderVotacao(indice, endsAt, duracaoMs);
+      });
+    }
+
+    // Botão do anfitrião para encerrar antes do fim do cronômetro
+    const btnEncerrar = document.getElementById("btnEncerrarAgora");
+    if (btnEncerrar) {
+      btnEncerrar.addEventListener("click", () => {
+        if (fechandoRodada) return;
+        fecharRodadaComoAnfitriao();
+      });
+    }
+
+    // Cronômetro sincronizado via timestamp endsAt
+    iniciarLoopTimer(endsAt, duracaoMs, semRoles);
+  }
+
+  function textoStatusVotacao(pergunta, totalRecebidos) {
+    if (pergunta.tipo === "opcoes" && estado.roles2026.length === 0) {
+      return "Aguardando cadastro dos rolês";
+    }
+    if (estado.meuEnvio) {
+      if (pergunta.tipo !== "aberta" && estado.escolhaPendente && estado.escolhaPendente !== estado.meuEnvio.choice) {
+        return "Nova escolha selecionada • confirme para atualizar";
+      }
+      const rotulo = pergunta.tipo === "aberta" ? "Resposta enviada!" : "Voto registrado!";
+      return `${rotulo} • ${totalRecebidos}/${TOTAL_PESSOAS}`;
+    }
+    if (pergunta.tipo !== "aberta" && estado.escolhaPendente) {
+      return `Escolha selecionada • confirme seu voto`;
+    }
+    if (pergunta.tipo === "aberta") {
+      return `1 envio por pessoa • ${totalRecebidos}/${TOTAL_PESSOAS} enviaram`;
+    }
+    return `Toque para votar • ${totalRecebidos}/${TOTAL_PESSOAS} votaram`;
+  }
+
+  function registrarMeuEnvio({ tipo, choice, text }) {
+    const voterId = estado.meuParticipantId || PARTICIPANTES[0].id;
+    estado.meuEnvio = { tipo, choice, text };
+    const payload = {
+      roundIndex: estado.indicePergunta,
+      voterId,
+      tipo,
+      choice: choice || null,
+      text: text || null,
+      sentAt: Date.now()
+    };
+    receberVoto(payload);
+    if (estado.modo === "live") {
+      enviarBroadcast("vote_submit", payload);
+    }
+  }
+
+  function receberVoto(payload) {
+    if (payload.roundIndex !== estado.indicePergunta) return;
+    if (!payload.voterId) return;
+    // Mantém um único registro por participante e permite confirmar uma troca de voto.
+    estado.respostasRodada[payload.voterId] = payload;
+
+    const statusEl = document.getElementById("voteStatus");
+    const pergunta = PERGUNTAS[estado.indicePergunta];
+    if (statusEl && pergunta && estado.fase === "votacao") {
+      statusEl.textContent = textoStatusVotacao(pergunta, Object.keys(estado.respostasRodada).length);
+    }
+    if (estado.souAnfitriao && Object.keys(estado.respostasRodada).length >= TOTAL_PESSOAS && !fechandoRodada) {
+      fecharRodadaComoAnfitriao();
+    }
+  }
+
+  function iniciarLoopTimer(endsAt, duracaoMs, pausado = false) {
+    if (timerLoop) clearInterval(timerLoop);
+    const timerNumEl = document.getElementById("timerNum");
+    const timerFillEl = document.getElementById("timerFill");
+    const timerPillEl = document.getElementById("timerPill");
+
+    if (pausado) {
+      if (timerNumEl) timerNumEl.textContent = "--";
+      return;
+    }
+
+    const atualizar = () => {
+      const restanteMs = Math.max(0, endsAt - Date.now());
+      const restanteSeg = Math.ceil(restanteMs / 1000);
+      const proporcao = Math.max(0, Math.min(1, restanteMs / duracaoMs));
+
+      if (timerNumEl) timerNumEl.textContent = String(restanteSeg);
+      if (timerFillEl) timerFillEl.style.transform = `scaleX(${proporcao})`;
+      if (timerPillEl) timerPillEl.classList.toggle("urgent", restanteSeg <= 5);
+      atualizarStories(true, Math.round((1 - proporcao) * 100));
+
+      if (restanteMs <= 0) {
+        clearInterval(timerLoop);
+        timerLoop = null;
+        if (estado.souAnfitriao && !fechandoRodada) {
+          fecharRodadaComoAnfitriao();
+        }
+      }
+    };
+
+    atualizar();
+    timerLoop = setInterval(atualizar, 150);
+  }
+
+  // ===========================================================================
+  // APURAÇÃO E REVELAÇÃO SINCRONIZADA
+  // ===========================================================================
+
+  function fecharRodadaComoAnfitriao() {
+    if (fechandoRodada) return;
+    fechandoRodada = true;
+    limparTimers();
+
+    const indice = estado.indicePergunta;
+    const pergunta = PERGUNTAS[indice];
+    const respostas = Object.values(estado.respostasRodada);
+    let result = null;
+
+    if (pergunta.tipo === "aberta") {
+      result = {
+        tipo: "aberta",
+        pergunta,
+        respostas: respostas
+          .filter((r) => r.text && r.text.trim())
+          .map((r) => ({ voterId: r.voterId, text: r.text.trim() }))
+      };
+    } else if (pergunta.tipo === "opcoes") {
+      if (estado.roles2026.length === 0) {
+        result = { tipo: "opcoes_pendente", pergunta, respostas: [] };
+      } else {
+        const contagem = {};
+        estado.roles2026.forEach((opt) => (contagem[opt] = 0));
+        respostas.forEach((r) => {
+          if (r.choice && contagem[r.choice] !== undefined) contagem[r.choice] += 1;
+        });
+        let max = -1;
+        let empatados = [];
+        Object.entries(contagem).forEach(([opt, qtd]) => {
+          if (qtd > max) {
+            max = qtd;
+            empatados = [opt];
+          } else if (qtd === max) {
+            empatados.push(opt);
+          }
+        });
+        const houveEmpate = empatados.length > 1 && max > 0;
+        const vencedorTexto = houveEmpate && estado.regras.regraEmpate === "sorteio"
+          ? empatados[Math.floor(Math.random() * empatados.length)]
+          : empatados[0];
+
+        result = {
+          tipo: "opcoes",
+          pergunta,
+          votos: Math.max(0, max),
+          totalVotos: respostas.length,
+          houveEmpate,
+          regraEmpate: estado.regras.regraEmpate,
+          empatados,
+          vencedorTexto
+        };
+      }
+    } else {
+      // Múltipla escolha com os 8 amigos
+      const contagem = {};
+      PARTICIPANTES.forEach((p) => (contagem[p.id] = 0));
+      respostas.forEach((r) => {
+        if (r.choice && contagem[r.choice] !== undefined) contagem[r.choice] += 1;
+      });
+      let max = -1;
+      let empatadosIds = [];
+      PARTICIPANTES.forEach((p) => {
+        const qtd = contagem[p.id] || 0;
+        if (qtd > max) {
+          max = qtd;
+          empatadosIds = [p.id];
+        } else if (qtd === max) {
+          empatadosIds.push(p.id);
+        }
+      });
+
+      const houveEmpate = empatadosIds.length > 1;
+      const vencedorId = houveEmpate && estado.regras.regraEmpate === "sorteio"
+        ? empatadosIds[Math.floor(Math.random() * empatadosIds.length)]
+        : empatadosIds[0];
+
+      result = {
+        tipo: "pessoas",
+        pergunta,
+        votos: Math.max(0, max),
+        totalVotos: respostas.length,
+        houveEmpate,
+        regraEmpate: estado.regras.regraEmpate,
+        empatadosIds,
+        vencedorId,
+        contagem: { ...contagem }
+      };
+    }
+
+    dispararRevelacaoComoAnfitriao(indice, result);
+  }
+
+  function dispararRevelacaoComoAnfitriao(indice, result) {
+    estado.resultados[indice] = result;
+    const payload = {
+      roundIndex: indice,
+      result,
+      resultados: estado.resultados,
+      countdownStartAt: Date.now() + 120
+    };
+    if (estado.modo === "live") {
+      enviarBroadcast("reveal_start", payload);
+    } else {
+      aplicarRevelacaoRemota(payload);
+    }
+  }
+
+  function aplicarRevelacaoRemota(payload) {
+    limparTimers();
+    fechandoRodada = true;
+    estado.indicePergunta = payload.roundIndex;
+    if (Array.isArray(payload.resultados)) estado.resultados = payload.resultados;
+    else estado.resultados[payload.roundIndex] = payload.result;
+
+    const result = payload.result;
+    if (result.tipo === "aberta" || result.tipo === "opcoes_pendente") {
+      renderRevelacao(result);
+    } else {
+      iniciarContagem321(result);
+    }
+  }
+
+  // ===========================================================================
+  // TELA 4: CONTAGEM 3, 2, 1 (sincronizada)
+  // ===========================================================================
+
+  function iniciarContagem321(result) {
+    estado.fase = "contagem";
+    definirTema("contagem");
+    atualizarStories(true, 100);
+
+    let n = 3;
+    const mostrar = () => {
+      screenEl.innerHTML = `
+        <div class="countdown-stage">
+          <div class="countdown-burst"></div>
+          <div class="countdown-stripe"></div>
+          <div class="countdown-num">${n}</div>
+          <div class="countdown-label">${n === 1 ? "Saiu o resultado!" : "Segura o chimarrão…"}</div>
+        </div>
+      `;
+      screenEl.className = "screen center";
+
+      if (n > 1) {
+        n -= 1;
+        timerContagem = setTimeout(mostrar, 880);
+      } else {
+        timerContagem = setTimeout(() => renderRevelacao(result), 880);
+      }
+    };
+    mostrar();
+  }
+
+  // ===========================================================================
+  // TELA 5: REVELAÇÃO (Campeão com foto especial ou mural de respostas abertas)
+  // ===========================================================================
+
+  function renderRevelacao(result) {
+    estado.fase = "revelacao";
+    const pergunta = result.pergunta || PERGUNTAS[estado.indicePergunta];
+    definirTema(pergunta.tema || "verde");
+    atualizarStories(true, 100);
+
+    const ehUltima = estado.indicePergunta >= PERGUNTAS.length - 1;
+    const numFmt = String(estado.indicePergunta + 1).padStart(2, "0");
+    const totFmt = String(PERGUNTAS.length).padStart(2, "0");
+
+    let mioloHtml = "";
+
+    if (result.tipo === "pessoas") {
+      const mostrarTodosEmpatados = result.houveEmpate && result.regraEmpate === "empate";
+      const palavraVoto = result.votos === 1 ? "voto" : "votos";
+      const contagemPodio = result.contagem || Object.fromEntries(PARTICIPANTES.map((p) => [p.id, p.id === result.vencedorId || (result.empatadosIds || []).includes(p.id) ? result.votos : 0]));
+      const rankingPodio = PARTICIPANTES.map((p, ordem) => ({ participante: p, votos: Number(contagemPodio[p.id]) || 0, ordem }))
+        .sort((a, b) => b.votos - a.votos || (a.participante.id === result.vencedorId ? -1 : b.participante.id === result.vencedorId ? 1 : a.ordem - b.ordem));
+      const cardsPodioHtml = rankingPodio.filter((item) => item.participante.id !== result.vencedorId).slice(0, 2).map((item, i) => "<div class=\"podium-runner\"><span class=\"podium-place\">" + (i + 2) + "º</span>" + avatarHtml(item.participante, false, "podium-avatar") + "<span class=\"podium-runner-name\">" + escapeHtml(item.participante.nome) + "</span><span class=\"podium-runner-votes\">" + item.votos + " " + (item.votos === 1 ? "voto" : "votos") + "</span></div>").join("");
+      const podiumHtml = "<div class=\"podium-runners\" aria-label=\"Segundo e terceiro lugares\">" + cardsPodioHtml + "</div>";
+
+      if (mostrarTodosEmpatados) {
+        const empatados = result.empatadosIds.map(buscarParticipante).filter(Boolean);
+        mioloHtml = `
+          <span class="cat-ribbon">${numFmt}/${totFmt} • ${escapeHtml(pergunta.categoria)}</span>
+          <h2 class="question-text" style="margin-top:8px;">${escapeHtml(pergunta.texto)}</h2>
+          <div class="tie-banner">Empate declarado! Todos os empatados levam a cuia de ouro.</div>
+          <div class="tie-avatars">
+            ${empatados.map((p) => avatarHtml(p, true)).join("")}
+          </div>
+          <div class="winner-name">${empatados.map((p) => escapeHtml(p.nome)).join(" & ")}</div>
+          <div class="winner-votes">★ ${result.votos} ${palavraVoto} cada ★</div>
+        `;
+      } else {
+        const vencedor = buscarParticipante(result.vencedorId) || PARTICIPANTES[0];
+        const nomesEmpate = (result.empatadosIds || []).map((id) => buscarParticipante(id)?.nome).filter(Boolean);
+        mioloHtml = `
+          <span class="cat-ribbon">${numFmt}/${totFmt} • ${escapeHtml(pergunta.categoria)}</span>
+          <h2 class="question-text" style="margin-top:8px; margin-bottom:6px;">${escapeHtml(pergunta.texto)}</h2>
+          <div class="stamp-frame">
+            <div class="stamp-seal">${result.houveEmpate ? "Sorteado no empate" : "Troféu Mate de Ouro"}</div>
+            ${avatarHtml(vencedor, true)}
+            <div class="stamp-cuia">${CUIA_SVG}</div>
+          </div>
+          <div class="winner-name">${escapeHtml(vencedor.nome)}</div>
+          <div class="winner-votes">★ ${result.votos} de ${result.totalVotos} votos ★</div>
+          ${podiumHtml}
+          ${result.houveEmpate ? `<div class="tie-banner">Empate entre ${escapeHtml(nomesEmpate.join(", "))} • Vencedor definido por sorteio.</div>` : ""}
+        `;
+      }
+      dispararConfete(true);
+    } else if (result.tipo === "opcoes") {
+      const mostrarTodos = result.houveEmpate && result.regraEmpate === "empate";
+      const palavraVoto = result.votos === 1 ? "voto" : "votos";
+      const titulo = mostrarTodos ? result.empatados.join(" & ") : result.vencedorTexto;
+      mioloHtml = `
+        <span class="cat-ribbon">${numFmt}/${totFmt} • ${escapeHtml(pergunta.categoria)}</span>
+        <h2 class="question-text" style="margin-top:8px;">${escapeHtml(pergunta.texto)}</h2>
+        <div class="role-winner-card">
+          <div class="stamp-seal">${result.houveEmpate ? (mostrarTodos ? "Empate!" : "Sorteado!") : "Rolê campeão"}</div>
+          <div class="role-winner-title">${escapeHtml(titulo || "Sem votos")}</div>
+          <div class="stamp-cuia">${CUIA_SVG}</div>
+        </div>
+        <div class="winner-votes">★ ${result.votos} de ${result.totalVotos} votos ★</div>
+        ${result.houveEmpate && !mostrarTodos ? `<div class="tie-banner">Empate entre ${escapeHtml(result.empatados.join(", "))} • Vencedor sorteado.</div>` : ""}
+      `;
+      dispararConfete(true);
+    } else if (result.tipo === "opcoes_pendente") {
+      mioloHtml = `
+        <span class="cat-ribbon">${numFmt}/${totFmt} • ${escapeHtml(pergunta.categoria)}</span>
+        <h2 class="question-text" style="margin-top:8px;">${escapeHtml(pergunta.texto)}</h2>
+        <div class="missing-roles-card" style="width:100%;">
+          <h3>Rodada pulada</h3>
+          <p>Faltam cadastrar os nomes dos rolês em <strong>config.js</strong> (<code>roles2026</code>) ou no botão ⚙ Regras.</p>
+        </div>
+      `;
+    } else {
+      // Pergunta aberta: mural legível sem inventar vencedor
+      const cards = (result.respostas || []).map((r) => {
+        const autor = buscarParticipante(r.voterId);
+        return `
+          <div class="answer-card">
+            <div class="answer-card-head">
+              ${autor ? avatarHtml(autor, false) : ""}
+              <span class="answer-author">${escapeHtml(autor ? autor.nome : "Participante")}</span>
+            </div>
+            <div class="answer-body">“${escapeHtml(r.text)}”</div>
+          </div>
+        `;
+      }).join("");
+
+      mioloHtml = `
+        <span class="cat-ribbon">${numFmt}/${totFmt} • ${escapeHtml(pergunta.categoria)}</span>
+        <h2 class="question-text" style="margin-top:8px;">${escapeHtml(pergunta.texto)}</h2>
+        <span class="western-chip" style="margin-bottom:6px;">Respostas da turma (sem vencedor)</span>
+        <div class="answers-mural">
+          ${cards || `<div class="missing-roles-card"><p>Nenhuma resposta foi enviada a tempo.</p></div>`}
+        </div>
+      `;
+      dispararConfete(false);
+    }
+
+    screenEl.innerHTML = `
+      <div class="reveal-wrap">
+        ${mioloHtml}
+        <div class="reveal-actions">
+          ${estado.souAnfitriao ? `
+            <button class="btn" id="btnProximaRodada" type="button">
+              ${ehUltima ? "Ver resumo final" : "Próxima rodada →"}
+            </button>
+          ` : `
+            <div class="waiting-banner">Aguardando o anfitrião<span class="waiting-dots"></span></div>
+          `}
+        </div>
+      </div>
+    `;
+    animarTela();
+
+    const btnProx = document.getElementById("btnProximaRodada");
+    if (btnProx) {
+      btnProx.addEventListener("click", () => {
+        if (ehUltima) {
+          finalizarJogoComoAnfitriao();
+        } else {
+          iniciarRodadaComoAnfitriao(estado.indicePergunta + 1);
+        }
+      });
+    }
+  }
+
+  // ===========================================================================
+  // TELA 6: RESUMO FINAL (todas as 19 categorias)
+  // ===========================================================================
+
+  function finalizarJogoComoAnfitriao() {
+    if (estado.modo === "live") {
+      enviarBroadcast("summary_show", { resultados: estado.resultados });
+    } else {
+      renderResumo();
+    }
+  }
+
+  function renderResumo() {
+    limparTimers();
+    estado.fase = "resumo";
+    definirTema("resumo");
+    atualizarStories(true, 100);
+
+    const itensHtml = PERGUNTAS.map((pergunta, i) => {
+      const r = estado.resultados[i];
+      const num = String(i + 1).padStart(2, "0");
+
+      if (!r || r.tipo === "opcoes_pendente") {
+        return `
+          <div class="summary-item open-summary">
+            <div class="summary-num">${num} • ${escapeHtml(pergunta.categoria)}</div>
+            <div class="summary-q">${escapeHtml(pergunta.texto)}</div>
+            <div style="font-size:0.8rem; opacity:0.78;">Rodada pendente (cadastrar rolês em config.js)</div>
+          </div>
+        `;
+      }
+
+      if (r.tipo === "aberta") {
+        const frases = (r.respostas || []).slice(0, 8).map((item) => {
+          const autor = buscarParticipante(item.voterId);
+          return `<div><strong>${escapeHtml(autor ? autor.nome : "?")}:</strong> “${escapeHtml(item.text)}”</div>`;
+        }).join("");
+        return `
+          <div class="summary-item open-summary">
+            <div class="summary-num">${num} • ${escapeHtml(pergunta.categoria)} (aberta)</div>
+            <div class="summary-q">${escapeHtml(pergunta.texto)}</div>
+            <div class="summary-quotes">${frases || "<span>Sem respostas enviadas.</span>"}</div>
+          </div>
+        `;
+      }
+
+      if (r.tipo === "opcoes") {
+        const titulo = r.houveEmpate && r.regraEmpate === "empate"
+          ? r.empatados.join(" & ")
+          : r.vencedorTexto;
+        return `
+          <div class="summary-item">
+            <div class="avatar-circle" style="background:var(--amarelo); color:var(--tinta-escura);">★</div>
+            <div class="summary-info">
+              <div class="summary-num">${num} • ${escapeHtml(pergunta.categoria)}</div>
+              <div class="summary-q">${escapeHtml(pergunta.texto)}</div>
+              <div class="summary-w">${escapeHtml(titulo)} ${r.houveEmpate ? "(empate)" : ""}</div>
+            </div>
+            <span class="summary-votes">${r.votos} v</span>
+          </div>
+        `;
+      }
+
+      const vencedor = buscarParticipante(r.vencedorId) || PARTICIPANTES[0];
+      const nomeExibido = r.houveEmpate && r.regraEmpate === "empate"
+        ? r.empatadosIds.map((id) => buscarParticipante(id)?.nome).filter(Boolean).join(" & ")
+        : vencedor.nome;
+
+      return `
+        <div class="summary-item">
+          ${avatarHtml(vencedor, true)}
+          <div class="summary-info">
+            <div class="summary-num">${num} • ${escapeHtml(pergunta.categoria)}</div>
+            <div class="summary-q">${escapeHtml(pergunta.texto)}</div>
+            <div class="summary-w">${escapeHtml(nomeExibido)} ${r.houveEmpate ? "(empate)" : ""}</div>
+          </div>
+          <span class="summary-votes">${r.votos} v</span>
+        </div>
+      `;
+    }).join("");
+
+    screenEl.innerHTML = `
+      <div style="text-align:center;">
+        <span class="western-chip">★ Encerramento ★</span>
+        <h1 class="lobby-title" style="margin-top:8px;">Campeões de ${escapeHtml(CFG.edicao)}</h1>
+        <div class="rope-divider"></div>
+      </div>
+      <div class="summary-list">${itensHtml}</div>
+      <div class="reveal-actions">
+        ${estado.souAnfitriao ? `
+          <button class="btn" id="btnJogarNovamente" type="button">Jogar de novo</button>
+        ` : `
+          <div class="waiting-banner">Aguardando o anfitrião<span class="waiting-dots"></span></div>
+        `}
+      </div>
+    `;
+    animarTela();
+    dispararConfete(true);
+
+    const btnAgain = document.getElementById("btnJogarNovamente");
+    if (btnAgain) {
+      btnAgain.addEventListener("click", () => {
+        if (estado.modo === "live") {
+          enviarBroadcast("game_reset", {});
+        } else {
+          reiniciarParaLobbyLocal();
+        }
+      });
+    }
+  }
+
+  function reiniciarParaLobbyLocal() {
+    limparTimers();
+    fechandoRodada = false;
+    estado.indicePergunta = 0;
+    estado.resultados = [];
+    estado.respostasRodada = {};
+    estado.meuEnvio = null;
+    renderLobby();
+  }
+
+  // ===========================================================================
+  // MODAL DE REGRAS E CONFIGURAÇÃO
+  // ===========================================================================
+
+  function abrirModalConfig() {
+    const ok = supabaseConfigurado();
+    supabaseStatusBoxEl.className = "supabase-status" + (ok ? " ok" : "");
+    supabaseStatusBoxEl.innerHTML = ok
+      ? `<strong>Supabase configurado!</strong><br/>Sala atual: <code>${escapeHtml(estado.sala)}</code>. Escolha "Ao vivo" na abertura.`
+      : `<strong>Supabase ainda pendente.</strong><br/>Para partida real entre celulares, preencha <code>url</code> e <code>publishableKey</code> em <code>window.MATE_CONFIG.supabase</code> no <code>index.html</code>. Enquanto isso, a <strong>Demo local</strong> funciona normalmente.`;
+
+    document.getElementById("inputSala").value = estado.sala;
+    document.getElementById("inputTempoMulti").value = estado.regras.tempoMultiplaEscolhaSeg;
+    document.getElementById("inputTempoAberta").value = estado.regras.tempoRespostaAbertaSeg;
+    document.getElementById("inputAutovoto").checked = estado.regras.permitirAutovoto;
+    document.getElementById("inputExigirOito").checked = estado.regras.exigirOitoNoLobby;
+    document.getElementById("inputEmpate").value = estado.regras.regraEmpate;
+    document.getElementById("inputRoles").value = estado.roles2026.join("\n");
+
+    settingsModalEl.classList.add("open");
+  }
+
+  function fecharModalConfig() {
+    settingsModalEl.classList.remove("open");
+  }
+
+  document.getElementById("btnSettings").addEventListener("click", abrirModalConfig);
+  document.getElementById("btnCloseSettings").addEventListener("click", fecharModalConfig);
+  settingsModalEl.addEventListener("click", (e) => {
+    if (e.target === settingsModalEl) fecharModalConfig();
+  });
+
+  document.getElementById("btnSaveSettings").addEventListener("click", async () => {
+    const novaSala = sanitizarSala(document.getElementById("inputSala").value);
+    const mudouSala = novaSala !== estado.sala;
+    estado.sala = novaSala;
+    estado.regras.tempoMultiplaEscolhaSeg = Math.max(5, Math.min(120, Number(document.getElementById("inputTempoMulti").value) || 40));
+    estado.regras.tempoRespostaAbertaSeg = Math.max(10, Math.min(180, Number(document.getElementById("inputTempoAberta").value) || 40));
+    estado.regras.permitirAutovoto = document.getElementById("inputAutovoto").checked;
+    estado.regras.exigirOitoNoLobby = document.getElementById("inputExigirOito").checked;
+    estado.regras.regraEmpate = document.getElementById("inputEmpate").value === "empate" ? "empate" : "sorteio";
+    estado.roles2026 = document.getElementById("inputRoles").value
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 12);
+
+    if (estado.modo === "live" && estado.conectadoRealtime && !mudouSala) {
+      enviarBroadcast("settings_update", {
+        regras: estado.regras,
+        roles2026: estado.roles2026
+      });
+    } else if (estado.modo === "live" && mudouSala) {
+      await conectarRealtime();
+    }
+
+    atualizarBadgeModo();
+    fecharModalConfig();
+    mostrarToast("Configurações salvas!");
+    if (estado.fase === "lobby") renderLobby();
+  });
+
+  document.getElementById("btnResetToStart").addEventListener("click", async () => {
+    fecharModalConfig();
+    await desconectarRealtime();
+    estado.modo = "demo";
+    renderAbertura();
+  });
+
+  // Inicialização
+  renderAbertura();
+})();
+
+</script>
+</body>
+</html>
+
+
+
